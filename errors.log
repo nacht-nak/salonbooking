@@ -1,0 +1,113 @@
+[19-Feb-2026 10:26:34 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:26:36 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:28:37 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:29:20 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:29:32 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:30:44 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:30:46 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:38:09 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:38:11 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:39:59 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:40:01 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:42:28 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function sendEmail() in C:\xampp\htdocs\salon_booking\test-email.php:20
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\test-email.php on line 20
+[19-Feb-2026 10:44:43 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:44:45 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 48
+[19-Feb-2026 10:51:20 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 61
+[19-Feb-2026 10:51:22 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 61
+[19-Feb-2026 10:51:24 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 61
+[19-Feb-2026 10:51:26 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 61
+[19-Feb-2026 10:53:32 Europe/Berlin] PHP Warning:  mail(): Failed to connect to mailserver at "localhost" port 25, verify your "SMTP" and "smtp_port" setting in php.ini or use ini_set() in C:\xampp\htdocs\salon_booking\includes\mail.php on line 70
+[19-Feb-2026 12:24:06 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\salon_booking\tools/../../vendor/autoload.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\salon_booking\tools\debug_send_one.php on line 16
+[19-Feb-2026 12:24:06 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\salon_booking\tools/../../vendor/autoload.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\salon_booking\tools\debug_send_one.php:16
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\tools\debug_send_one.php on line 16
+[19-Feb-2026 12:24:35 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\salon_booking\tools/../../vendor/autoload.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\salon_booking\tools\debug_send_one.php on line 16
+[19-Feb-2026 12:24:35 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\salon_booking\tools/../../vendor/autoload.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\salon_booking\tools\debug_send_one.php:16
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\tools\debug_send_one.php on line 16
+[19-Feb-2026 12:25:04 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\salon_booking\tools/../../vendor/autoload.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\salon_booking\tools\debug_send_one.php on line 18
+[19-Feb-2026 12:25:04 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\salon_booking\tools/../../vendor/autoload.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\salon_booking\tools\debug_send_one.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\tools\debug_send_one.php on line 18
+[20-Feb-2026 06:59:32 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 06:59:32 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 06:59:50 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 06:59:50 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 06:59:57 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function fetch_assoc() on bool in C:\xampp\htdocs\salon_booking\admin\services.php:49
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\services.php on line 49
+[20-Feb-2026 07:00:10 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:00:10 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:03:39 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:03:39 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:03:45 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:03:45 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:09:38 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:09:38 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:09:41 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:09:41 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:09:53 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:09:53 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:10:38 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:10:38 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:10:41 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:10:41 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:10:50 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:10:50 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:16:02 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:16:02 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:31:11 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function deleteBooking() in C:\xampp\htdocs\salon_booking\admin\bookings.php:26
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 26
+[20-Feb-2026 07:31:21 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function deleteBooking() in C:\xampp\htdocs\salon_booking\admin\bookings.php:26
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 26
+[20-Feb-2026 07:37:30 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 28
+[20-Feb-2026 07:37:30 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:28
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 28
+[20-Feb-2026 07:38:02 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 28
+[20-Feb-2026 07:38:02 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:28
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 28
+[20-Feb-2026 07:41:05 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[20-Feb-2026 07:41:05 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function beginTransaction() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:30
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[20-Feb-2026 07:41:10 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[20-Feb-2026 07:41:10 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function beginTransaction() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:30
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[20-Feb-2026 07:41:18 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:41:18 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:41:27 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:41:27 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:43:54 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:43:54 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:45:33 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:45:33 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[20-Feb-2026 07:45:38 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[20-Feb-2026 07:45:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function beginTransaction() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:30
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[20-Feb-2026 10:17:30 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[20-Feb-2026 10:17:30 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function beginTransaction() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:30
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[23-Feb-2026 01:33:43 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[23-Feb-2026 01:33:44 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
