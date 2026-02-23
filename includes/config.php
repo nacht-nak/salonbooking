@@ -42,8 +42,8 @@ define('FROM_NAME', 'Salon Booking System');
 
 // Salon Information
 define('SALON_NAME', 'Premium Salon');
-define('SALON_EMAIL', 'info@salon.com');
-define('SALON_PHONE', '+1 (555) 123-4567');
+define('SALON_EMAIL', 'infoabing@salon.com');
+define('SALON_PHONE', '+ 63945-479-1000');
 
 // Create Database Connection
 try {
