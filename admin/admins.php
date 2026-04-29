@@ -55,18 +55,7 @@ $admins = $conn->query("SELECT admin_id, username, email, full_name, phone, role
 </head>
 <body>
     <div class="admin-layout">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <h2>🏛 Salon Admin</h2>
-            <ul>
-                <li><a href="dashboard.php">📊 Dashboard</a></li>
-                <li><a href="bookings.php">📅 Bookings</a></li>
-                <li><a href="services.php">✂️ Services</a></li>
-                <li><a href="admins.php" class="active">👥 Staff Members</a></li>
-                <li><a href="reports.php">📈 Reports</a></li>
-                <li><a href="logout.php">🚪 Logout</a></li>
-            </ul>
-        </div>
+        <?php include 'sidebar.php'; ?>
         
         <!-- Main Content -->
         <div class="main-content">

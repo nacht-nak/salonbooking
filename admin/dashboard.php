@@ -12,6 +12,17 @@ $today_bookings = $conn->query("SELECT COUNT(*) as count FROM bookings WHERE DAT
 $pending_bookings = $conn->query("SELECT COUNT(*) as count FROM bookings WHERE status = 'confirmed'")->fetch_assoc()['count'];
 $total_services = $conn->query("SELECT COUNT(*) as count FROM services")->fetch_assoc()['count'];
 
+// Get inventory stats
+$total_products = $conn->query("SELECT COUNT(*) as count FROM inventory")->fetch_assoc()['count'];
+$low_stock_products = $conn->query("SELECT COUNT(*) as count FROM inventory WHERE stock < 5 AND stock > 0")->fetch_assoc()['count'];
+$out_of_stock_products = $conn->query("SELECT COUNT(*) as count FROM inventory WHERE stock = 0")->fetch_assoc()['count'];
+
+// Get income stats
+$booking_income = $conn->query("SELECT SUM(s.price) as total FROM bookings b JOIN services s ON b.service_id = s.service_id WHERE b.status = 'completed'")->fetch_assoc()['total'] ?? 0;
+$sales_income = $conn->query("SELECT SUM(total_price) as total FROM sales")->fetch_assoc()['total'] ?? 0;
+$total_income = $booking_income + $sales_income;
+
+
 // Get recent bookings
 $recent_bookings = getAllBookings();
 $recent_bookings = array_slice($recent_bookings, 0, 10);
@@ -264,18 +275,7 @@ $recent_bookings = array_slice($recent_bookings, 0, 10);
 </head>
 <body>
     <div class="admin-layout">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <h2>🏛 Salon Admin</h2>
-            <ul>
-                <li><a href="dashboard.php" class="active">📊 Dashboard</a></li>
-                <li><a href="bookings.php">📅 Bookings</a></li>
-                <li><a href="services.php">✂️ Services</a></li>
-                <li><a href="admins.php">👥 Staff Members</a></li>
-                <li><a href="reports.php">📈 Reports</a></li>
-                <li><a href="logout.php">🚪 Logout</a></li>
-            </ul>
-        </div>
+        <?php include 'sidebar.php'; ?>
         
         <!-- Main Content -->
         <div class="main-content">
@@ -293,20 +293,20 @@ $recent_bookings = array_slice($recent_bookings, 0, 10);
                 <!-- Statistics -->
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <h3>Total Bookings</h3>
-                        <div class="number"><?php echo $total_bookings; ?></div>
-                    </div>
-                    <div class="stat-card">
                         <h3>Today's Bookings</h3>
                         <div class="number"><?php echo $today_bookings; ?></div>
                     </div>
                     <div class="stat-card">
-                        <h3>Pending Bookings</h3>
-                        <div class="number"><?php echo $pending_bookings; ?></div>
+                        <h3>Total Income</h3>
+                        <div class="number">₱<?php echo number_format($total_income, 2); ?></div>
                     </div>
                     <div class="stat-card">
-                        <h3>Services</h3>
-                        <div class="number"><?php echo $total_services; ?></div>
+                        <h3>Out of Stock</h3>
+                        <div class="number" style="color: <?php echo $out_of_stock_products > 0 ? '#e74c3c' : '#667eea'; ?>"><?php echo $out_of_stock_products; ?></div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Low Stock</h3>
+                        <div class="number" style="color: <?php echo $low_stock_products > 0 ? '#f39c12' : '#667eea'; ?>"><?php echo $low_stock_products; ?></div>
                     </div>
                 </div>
                 

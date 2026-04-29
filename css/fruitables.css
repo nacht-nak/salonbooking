@@ -1,0 +1,218 @@
+/* Fruitables Style Overhaul */
+
+:root {
+    --bs-primary: #81c408;
+    --bs-secondary: #ffb524;
+    --bs-light: #f4f7f8;
+    --bs-dark: #45595b;
+    --text-muted: #747d88;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--bs-dark);
+    background: #fff;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+}
+
+/* Navbar & Topbar */
+.fixed-top {
+    transition: 0.5s;
+    background: #fff;
+}
+
+.topbar {
+    padding: 2px 10px;
+    border-radius: 230px 100px;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    font-family: 'Raleway', sans-serif;
+    padding: 35px 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--bs-dark) !important;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+    color: var(--bs-primary) !important;
+}
+
+.navbar-light .navbar-brand h1 {
+    color: var(--bs-primary);
+}
+
+/* Hero Section */
+.hero-header {
+    background: linear-gradient(rgba(248, 223, 173, 0.1), rgba(248, 223, 173, 0.1)), url(../images/hero-img.jpg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.hero-header .carousel-item {
+    position: relative;
+    border-radius: 10px;
+}
+
+.hero-header .carousel-item img {
+    object-fit: cover;
+}
+
+.hero-header .carousel-item .carousel-caption {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Service Card (Fruitables Product Style) */
+.service-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--bs-secondary);
+    transition: 0.5s;
+}
+
+.service-item:hover {
+    box-shadow: 0 0 55px rgba(0, 0, 0, 0.4);
+}
+
+.service-item .service-img {
+    position: relative;
+    overflow: hidden;
+}
+
+.service-item .service-img img {
+    transition: 0.5s;
+}
+
+.service-item:hover .service-img img {
+    transform: scale(1.3);
+}
+
+.service-item .service-img .service-category {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.service-item .service-content {
+    border: 1px solid var(--bs-secondary);
+    border-top: 0;
+}
+
+/* Tabs */
+.nav-pills .nav-link {
+    background: var(--bs-light);
+    border-radius: 50px;
+    color: var(--bs-dark);
+}
+
+.nav-pills .nav-link.active {
+    background: var(--bs-secondary);
+    color: #fff;
+}
+
+/* Buttons */
+.btn-primary {
+    background: transparent;
+    border: 1px solid var(--bs-secondary);
+    color: var(--bs-primary);
+}
+
+.btn-primary:hover {
+    background: var(--bs-secondary) !important;
+    color: #fff !important;
+}
+
+/* Services Section */
+#services {
+    scroll-margin-top: 100px;
+}
+
+.tab-class .nav-pills .nav-link {
+    transition: 0.5s;
+    border: 1px solid var(--bs-secondary);
+}
+
+.tab-class .nav-pills .nav-link.active {
+    background: var(--bs-primary) !important;
+    color: #fff !important;
+    border-color: var(--bs-primary);
+}
+
+/* Footer */
+.footer {
+    background: var(--bs-dark);
+    color: rgba(255, 255, 255, .5);
+}
+
+.footer .footer-item h4 {
+    color: #fff;
+}
+
+/* Booking Section */
+#booking .form-control,
+#booking .form-select {
+    background: #fff;
+    border: 1px solid rgba(129, 196, 8, 0.2);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+#booking .form-control:focus,
+#booking .form-select:focus {
+    box-shadow: 0 0 0 0.25rem rgba(129, 196, 8, 0.1);
+    border-color: var(--bs-primary);
+}
+
+.time-slot {
+    transition: 0.2s;
+    background: #fff;
+    color: var(--bs-dark);
+}
+
+.time-slot:hover {
+    border-color: var(--bs-primary);
+    color: var(--bs-primary);
+    background: var(--bs-light);
+}
+
+.time-slot.bg-primary {
+    background-color: var(--bs-primary) !important;
+    border-color: var(--bs-primary) !important;
+    color: #fff !important;
+}
+
+.border-dashed {
+    border-style: dashed !important;
+}
+
+/* Alerts */
+.alert-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border-left: 5px solid #198754;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #842029;
+    border-left: 5px solid #dc3545;
+}

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 20, 2026 at 07:57 AM
+-- Generation Time: Mar 10, 2026 at 07:36 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -46,7 +46,7 @@ CREATE TABLE `admins` (
 --
 
 INSERT INTO `admins` (`admin_id`, `username`, `email`, `password_hash`, `full_name`, `phone`, `role`, `is_active`, `created_at`, `updated_at`, `last_login`) VALUES
-(1, 'admin', 'admin@salon.com', '$2a$12$A43QfNr3MYYt1IuaTqFSjuytwYjsBVW1Yonkk3z3s8SYKcjZt8vyK', 'Admin User', '+1234567890', 'admin', 1, '2026-02-19 09:24:36', '2026-02-20 06:13:04', '2026-02-20 06:13:04');
+(1, 'admin', 'admin@salon.com', '$2a$12$A43QfNr3MYYt1IuaTqFSjuytwYjsBVW1Yonkk3z3s8SYKcjZt8vyK', 'Admin User', '+1234567890', 'admin', 1, '2026-02-19 09:24:36', '2026-03-10 04:00:31', '2026-03-10 04:00:31');
 
 -- --------------------------------------------------------
 
@@ -63,33 +63,10 @@ CREATE TABLE `bookings` (
   `booking_date` datetime NOT NULL,
   `status` enum('confirmed','completed','cancelled') DEFAULT 'confirmed',
   `notes` text DEFAULT NULL,
+  `reference_image` varchar(255) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `bookings`
---
-
-INSERT INTO `bookings` (`booking_id`, `client_name`, `client_email`, `client_phone`, `service_id`, `booking_date`, `status`, `notes`, `created_at`, `updated_at`) VALUES
-(10, 'dsdsd', 'johnreyboaquina@gmail.com', '09454791000', 6, '2026-02-24 10:00:00', 'confirmed', NULL, '2026-02-19 10:47:54', '2026-02-19 10:47:54'),
-(11, 'Dinah', 'johnreyboaquina@gmail.com', '09454791000', 3, '2026-02-24 09:45:00', 'confirmed', NULL, '2026-02-19 10:54:32', '2026-02-19 10:54:32'),
-(12, 'Test User', 'johnreyboaquina@gmail.com', '+1234567890', 1, '2026-02-20 10:00:00', 'confirmed', NULL, '2026-02-19 10:57:40', '2026-02-19 10:57:40'),
-(13, 'Dinah mae', 'johnreyboaquina@gmail.com', '09454791000', 12, '2026-02-24 10:00:00', 'confirmed', NULL, '2026-02-19 11:03:37', '2026-02-19 11:03:37'),
-(14, 'john daniel', 'fdinahmae12@gmail.com', '09454791000', 15, '2026-02-20 16:00:00', 'confirmed', NULL, '2026-02-19 11:06:53', '2026-02-19 11:06:53'),
-(15, 'JOHN REY T. BOAQUIÑA', 'johnreyboaquina@gmail.com', '09454791000', 15, '2026-03-06 10:00:00', 'confirmed', NULL, '2026-02-19 11:08:38', '2026-02-19 11:08:38'),
-(16, 'ffffffffffffffff', 'johnreyboaquina@gmail.com', '09454791000', 3, '2026-03-06 09:00:00', 'confirmed', NULL, '2026-02-19 11:09:28', '2026-02-19 11:09:28'),
-(17, 'ff', 'fdinahmae12@gmail.com', '09454791000', 4, '2026-03-06 09:45:00', 'confirmed', NULL, '2026-02-19 11:17:12', '2026-02-19 11:19:29'),
-(18, 'Asom', 'johnreyboaquina@gmail.com', '09454791000', 4, '2026-03-06 12:00:00', 'confirmed', NULL, '2026-02-19 11:30:28', '2026-02-19 11:30:28'),
-(19, 'dinahsdsds', 'fdinahmae12@gmail.com', '09454791000', 3, '2026-03-06 11:15:00', 'confirmed', NULL, '2026-02-19 11:31:44', '2026-02-19 11:31:44'),
-(20, 'ro', 'romartablanza28@gmail.com', '+63324943288', 14, '2026-02-20 09:00:00', 'confirmed', NULL, '2026-02-20 01:14:07', '2026-02-20 01:14:07'),
-(21, 'ESTELA MARIE E. LUMBO', 'ESTELALUMBO03@GMAIL.COM', '09058466698', 2, '2026-02-20 13:00:00', 'confirmed', NULL, '2026-02-20 02:09:47', '2026-02-20 02:09:47'),
-(22, 'FFGDFG', 'tablanza1991@gmail.com', '+63324943288', 8, '2026-02-20 12:00:00', 'confirmed', NULL, '2026-02-20 03:20:20', '2026-02-20 03:20:20'),
-(23, 'roar', 'tablanza1991@gmail.com', '+63324943288', 5, '2026-02-27 09:45:00', 'confirmed', NULL, '2026-02-20 03:53:24', '2026-02-20 03:53:24'),
-(24, 'romar', 'romartablanza28@gmail.com', '+63324943288', 12, '2026-02-20 12:00:00', 'confirmed', NULL, '2026-02-20 04:03:03', '2026-02-20 04:03:03'),
-(25, 'asdasd', 'davidxspncr13@gmail.com', '+63324943288', 8, '2026-02-20 09:00:00', 'cancelled', NULL, '2026-02-20 05:12:00', '2026-02-20 05:14:08'),
-(26, 'ro', 'romartablanza28@gmail.com', '+63324943288', 5, '2026-02-21 09:45:00', 'confirmed', NULL, '2026-02-20 05:35:44', '2026-02-20 05:35:44'),
-(27, 'ro', 'tablanza1991@gmail.com', '+63324943288', 10, '2026-02-21 09:45:00', 'confirmed', NULL, '2026-02-20 06:08:35', '2026-02-20 06:08:35');
 
 -- --------------------------------------------------------
 
@@ -336,7 +313,28 @@ INSERT INTO `email_log` (`id`, `to_email`, `subject`, `status`, `method`, `times
 (223, 'romartablanza28@gmail.com', 'Booking Confirmation - Premium Salon', 'sent', 'PHPMailer-Gmail', '2026-02-20 05:35:48'),
 (224, 'info@salon.com', 'New Booking - ro', 'sent', 'PHPMailer-Gmail', '2026-02-20 05:35:52'),
 (225, 'tablanza1991@gmail.com', 'Booking Confirmation - Premium Salon', 'sent', 'PHPMailer-Gmail', '2026-02-20 06:08:40'),
-(226, 'info@salon.com', 'New Booking - ro', 'sent', 'PHPMailer-Gmail', '2026-02-20 06:08:44');
+(226, 'info@salon.com', 'New Booking - ro', 'sent', 'PHPMailer-Gmail', '2026-02-20 06:08:44'),
+(227, 'johnreyboaquina@gmail.com', 'Booking Status Update - Premium Salon', 'sent', 'PHPMailer-Gmail', '2026-02-23 00:33:08'),
+(228, 'johnreyboaquina@gmail.com', 'Booking Status Update - Premium Salon', 'sent', 'PHPMailer-Gmail', '2026-02-23 00:33:24'),
+(229, 'johnreyboaquina@gmail.com', 'Booking Status Update - Premium Salon', 'sent', 'PHPMailer-Gmail', '2026-02-23 00:33:29'),
+(230, 'romartablanza28@gmail.com', 'Salon Booking System - Test Email', 'sent', 'PHPMailer-Gmail', '2026-03-10 01:22:39'),
+(231, 'sirtablanza@gmail.com', 'Salon Booking System - Test Email', 'sent', 'PHPMailer-Gmail', '2026-03-10 01:24:50'),
+(232, 'sirtablanza@gmail.com', 'Booking Confirmation - ABBING SALON', 'sent', 'PHPMailer-Gmail', '2026-03-10 01:25:31'),
+(233, 'infoabing@salon.com', 'New Booking - sdsd', 'sent', 'PHPMailer-Gmail', '2026-03-10 01:25:35'),
+(234, 'sirtablanza@gmail.com', 'Booking Confirmation - ABBING SALON', 'sent', 'PHPMailer-Gmail', '2026-03-10 01:32:31'),
+(235, 'infoabing@salon.com', 'New Booking - ROMAR TABLANZA', 'sent', 'PHPMailer-Gmail', '2026-03-10 01:32:36'),
+(236, 'sirtablanza@gmail.com', 'Booking Confirmation - ABBING SALON', 'sent', 'PHPMailer-Gmail', '2026-03-10 01:37:44'),
+(237, 'infoabing@salon.com', 'New Booking - ROMAR TABLANZA', 'sent', 'PHPMailer-Gmail', '2026-03-10 01:37:48'),
+(238, 'davidxspncr13@gmail.com', 'Booking Confirmation - ABBING SALON', 'sent', 'PHPMailer-Gmail', '2026-03-10 02:52:52'),
+(239, 'infoabing@salon.com', 'New Booking - dasfsdfsdf', 'sent', 'PHPMailer-Gmail', '2026-03-10 02:52:56'),
+(240, 'tablanza1991@gmail.com', 'Booking Confirmation - ABBING SALON', 'sent', 'PHPMailer-Gmail', '2026-03-10 03:28:03'),
+(241, 'infoabing@salon.com', 'New Booking - ROMAR TABLANZA', 'sent', 'PHPMailer-Gmail', '2026-03-10 03:28:07'),
+(242, 'tablanza1991@gmail.com', 'Booking Confirmation - ABBING SALON', 'sent', 'PHPMailer-Gmail', '2026-03-10 03:28:44'),
+(243, 'infoabing@salon.com', 'New Booking - ROMAR TABLANZA', 'sent', 'PHPMailer-Gmail', '2026-03-10 03:28:48'),
+(244, 'tablanza1991@gmail.com', 'Registration Confirmation - ABBING SALON', 'sent', 'PHPMailer-Gmail', '2026-03-10 03:31:58'),
+(245, 'infoabing@salon.com', 'New Registration - ROMAR TABLANZA', 'sent', 'PHPMailer-Gmail', '2026-03-10 03:32:02'),
+(246, 'sirtablanza@gmail.com', 'Registration Confirmation - ABBING SALON', 'sent', 'PHPMailer-Gmail', '2026-03-10 03:43:07'),
+(247, 'infoabing@salon.com', 'New Registration - SIR TABLANZA', 'sent', 'PHPMailer-Gmail', '2026-03-10 03:43:11');
 
 -- --------------------------------------------------------
 
@@ -414,7 +412,75 @@ INSERT INTO `email_queue` (`id`, `to_email`, `subject`, `body`, `priority`, `sta
 (49, 'romartablanza28@gmail.com', 'Booking Confirmation - Premium Salon', '\r\n    <html>\r\n    <body style=\'font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;\'>\r\n        <div style=\'background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\'>\r\n            <h2 style=\'color: #333; text-align: center;\'>Booking Confirmation</h2>\r\n            <p style=\'color: #666; font-size: 14px;\'>Dear ro,</p>\r\n            \r\n            <p style=\'color: #666; font-size: 14px;\'>Thank you for booking with us! Your appointment has been confirmed.</p>\r\n            \r\n            <div style=\'background-color: #f9f9f9; padding: 15px; border-left: 4px solid #8b5cf6; margin: 20px 0;\'>\r\n                <h3 style=\'color: #333; margin: 0 0 10px 0;\'>Booking Details</h3>\r\n                <p style=\'margin: 5px 0;\'><strong>Booking ID:</strong> #26</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Service:</strong> Pedicure</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Date:</strong> 2026-02-21</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Time:</strong> 09:45</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Price:</strong> $40.00</p>\r\n            </div>\r\n            \r\n            <div style=\'background-color: #f0f0f0; padding: 15px; border-radius: 4px; margin: 20px 0;\'>\r\n                <h4 style=\'color: #333; margin: 0 0 10px 0;\'>Salon Information</h4>\r\n                <p style=\'margin: 5px 0;\'><strong>Premium Salon</strong></p>\r\n                <p style=\'margin: 5px 0;\'>📞 +1 (555) 123-4567</p>\r\n                <p style=\'margin: 5px 0;\'>📧 info@salon.com</p>\r\n            </div>\r\n            \r\n            <p style=\'color: #999; font-size: 12px; margin-top: 20px;\'>\r\n                Please arrive 10 minutes early. If you need to reschedule or cancel, please contact us as soon as possible.\r\n            </p>\r\n        </div>\r\n    </body>\r\n    </html>\r\n    ', 'high', 'sent', 0, '2026-02-20 05:35:44', '2026-02-20 05:35:48', NULL),
 (50, 'info@salon.com', 'New Booking - ro', '\r\n    <html>\r\n    <body style=\'font-family: Arial, sans-serif;\'>\r\n        <div style=\'background-color: white; padding: 20px; border-radius: 8px;\'>\r\n            <h2 style=\'color: #333;\'>New Booking Received</h2>\r\n            \r\n            <div style=\'background-color: #f9f9f9; padding: 15px; border-radius: 4px;\'>\r\n                <p><strong>Client Name:</strong> ro</p>\r\n                <p><strong>Email:</strong> romartablanza28@gmail.com</p>\r\n                <p><strong>Phone:</strong> +63324943288</p>\r\n                <p><strong>Service:</strong> Pedicure</p>\r\n                <p><strong>Date:</strong> 2026-02-21</p>\r\n                <p><strong>Time:</strong> 09:45</p>\r\n            </div>\r\n        </div>\r\n    </body>\r\n    </html>\r\n    ', 'high', 'sent', 0, '2026-02-20 05:35:48', '2026-02-20 05:35:52', NULL),
 (51, 'tablanza1991@gmail.com', 'Booking Confirmation - Premium Salon', '\r\n    <html>\r\n    <body style=\'font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;\'>\r\n        <div style=\'background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\'>\r\n            <h2 style=\'color: #333; text-align: center;\'>Booking Confirmation</h2>\r\n            <p style=\'color: #666; font-size: 14px;\'>Dear ro,</p>\r\n            \r\n            <p style=\'color: #666; font-size: 14px;\'>Thank you for booking with us! Your appointment has been confirmed.</p>\r\n            \r\n            <div style=\'background-color: #f9f9f9; padding: 15px; border-left: 4px solid #8b5cf6; margin: 20px 0;\'>\r\n                <h3 style=\'color: #333; margin: 0 0 10px 0;\'>Booking Details</h3>\r\n                <p style=\'margin: 5px 0;\'><strong>Booking ID:</strong> #27</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Service:</strong> Hair Spa</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Date:</strong> 2026-02-21</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Time:</strong> 09:45</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Price:</strong> $50.00</p>\r\n            </div>\r\n            \r\n            <div style=\'background-color: #f0f0f0; padding: 15px; border-radius: 4px; margin: 20px 0;\'>\r\n                <h4 style=\'color: #333; margin: 0 0 10px 0;\'>Salon Information</h4>\r\n                <p style=\'margin: 5px 0;\'><strong>Premium Salon</strong></p>\r\n                <p style=\'margin: 5px 0;\'>📞 +1 (555) 123-4567</p>\r\n                <p style=\'margin: 5px 0;\'>📧 info@salon.com</p>\r\n            </div>\r\n            \r\n            <p style=\'color: #999; font-size: 12px; margin-top: 20px;\'>\r\n                Please arrive 10 minutes early. If you need to reschedule or cancel, please contact us as soon as possible.\r\n            </p>\r\n        </div>\r\n    </body>\r\n    </html>\r\n    ', 'high', 'sent', 0, '2026-02-20 06:08:35', '2026-02-20 06:08:40', NULL),
-(52, 'info@salon.com', 'New Booking - ro', '\r\n    <html>\r\n    <body style=\'font-family: Arial, sans-serif;\'>\r\n        <div style=\'background-color: white; padding: 20px; border-radius: 8px;\'>\r\n            <h2 style=\'color: #333;\'>New Booking Received</h2>\r\n            \r\n            <div style=\'background-color: #f9f9f9; padding: 15px; border-radius: 4px;\'>\r\n                <p><strong>Client Name:</strong> ro</p>\r\n                <p><strong>Email:</strong> tablanza1991@gmail.com</p>\r\n                <p><strong>Phone:</strong> +63324943288</p>\r\n                <p><strong>Service:</strong> Hair Spa</p>\r\n                <p><strong>Date:</strong> 2026-02-21</p>\r\n                <p><strong>Time:</strong> 09:45</p>\r\n            </div>\r\n        </div>\r\n    </body>\r\n    </html>\r\n    ', 'high', 'sent', 0, '2026-02-20 06:08:40', '2026-02-20 06:08:44', NULL);
+(52, 'info@salon.com', 'New Booking - ro', '\r\n    <html>\r\n    <body style=\'font-family: Arial, sans-serif;\'>\r\n        <div style=\'background-color: white; padding: 20px; border-radius: 8px;\'>\r\n            <h2 style=\'color: #333;\'>New Booking Received</h2>\r\n            \r\n            <div style=\'background-color: #f9f9f9; padding: 15px; border-radius: 4px;\'>\r\n                <p><strong>Client Name:</strong> ro</p>\r\n                <p><strong>Email:</strong> tablanza1991@gmail.com</p>\r\n                <p><strong>Phone:</strong> +63324943288</p>\r\n                <p><strong>Service:</strong> Hair Spa</p>\r\n                <p><strong>Date:</strong> 2026-02-21</p>\r\n                <p><strong>Time:</strong> 09:45</p>\r\n            </div>\r\n        </div>\r\n    </body>\r\n    </html>\r\n    ', 'high', 'sent', 0, '2026-02-20 06:08:40', '2026-02-20 06:08:44', NULL),
+(53, 'johnreyboaquina@gmail.com', 'Booking Status Update - Premium Salon', '\r\n    <html>\r\n    <body style=\'font-family: Arial, sans-serif;\'>\r\n        <div style=\'padding: 20px;\'>\r\n            <h2 style=\'color: #333;\'>Booking Status Update</h2>\r\n            <p>Dear Asom,</p>\r\n            <p>Your appointment is confirmed.</p>\r\n            <p><strong>Service:</strong> Manicure</p>\r\n            <p><strong>Booking ID:</strong> #18</p>\r\n        </div>\r\n    </body>\r\n    </html>\r\n    ', 'high', 'sent', 0, '2026-02-23 00:33:03', '2026-02-23 00:33:08', NULL),
+(54, 'johnreyboaquina@gmail.com', 'Booking Status Update - Premium Salon', '\r\n    <html>\r\n    <body style=\'font-family: Arial, sans-serif;\'>\r\n        <div style=\'padding: 20px;\'>\r\n            <h2 style=\'color: #333;\'>Booking Status Update</h2>\r\n            <p>Dear Asom,</p>\r\n            <p>Your appointment has been completed. Thank you for visiting us!</p>\r\n            <p><strong>Service:</strong> Manicure</p>\r\n            <p><strong>Booking ID:</strong> #18</p>\r\n        </div>\r\n    </body>\r\n    </html>\r\n    ', 'high', 'sent', 0, '2026-02-23 00:33:19', '2026-02-23 00:33:24', NULL),
+(55, 'johnreyboaquina@gmail.com', 'Booking Status Update - Premium Salon', '\r\n    <html>\r\n    <body style=\'font-family: Arial, sans-serif;\'>\r\n        <div style=\'padding: 20px;\'>\r\n            <h2 style=\'color: #333;\'>Booking Status Update</h2>\r\n            <p>Dear Asom,</p>\r\n            <p>Your appointment has been completed. Thank you for visiting us!</p>\r\n            <p><strong>Service:</strong> Manicure</p>\r\n            <p><strong>Booking ID:</strong> #18</p>\r\n        </div>\r\n    </body>\r\n    </html>\r\n    ', 'high', 'sent', 0, '2026-02-23 00:33:25', '2026-02-23 00:33:29', NULL),
+(56, 'romartablanza28@gmail.com', 'Salon Booking System - Test Email', '<h2>Email Notification Test</h2>\r\n        <p>If you received this email, your email notification system is working correctly!</p>\r\n        <p><strong>Test Details:</strong></p>\r\n        <ul>\r\n            <li>Sent at: 2026-03-10 02:22:34</li>\r\n            <li>Test Email: romartablanza28@gmail.com</li>\r\n            <li>System: Salon Booking System</li>\r\n        </ul>\r\n        <p>You can now receive booking notifications!</p>', 'high', 'sent', 0, '2026-03-10 01:22:34', '2026-03-10 01:22:39', NULL),
+(57, 'sirtablanza@gmail.com', 'Salon Booking System - Test Email', '<h2>Email Notification Test</h2>\r\n        <p>If you received this email, your email notification system is working correctly!</p>\r\n        <p><strong>Test Details:</strong></p>\r\n        <ul>\r\n            <li>Sent at: 2026-03-10 02:24:46</li>\r\n            <li>Test Email: sirtablanza@gmail.com</li>\r\n            <li>System: Salon Booking System</li>\r\n        </ul>\r\n        <p>You can now receive booking notifications!</p>', 'high', 'sent', 0, '2026-03-10 01:24:46', '2026-03-10 01:24:50', NULL),
+(58, 'sirtablanza@gmail.com', 'Booking Confirmation - ABBING SALON', '\r\n    <html>\r\n    <body style=\'font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;\'>\r\n        <div style=\'background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\'>\r\n            <h2 style=\'color: #333; text-align: center;\'>Booking Confirmation</h2>\r\n            <p style=\'color: #666; font-size: 14px;\'>Dear sdsd,</p>\r\n            \r\n            <p style=\'color: #666; font-size: 14px;\'>Thank you for booking with us! Your appointment has been confirmed.</p>\r\n            \r\n            <div style=\'background-color: #f9f9f9; padding: 15px; border-left: 4px solid #8b5cf6; margin: 20px 0;\'>\r\n                <h3 style=\'color: #333; margin: 0 0 10px 0;\'>Booking Details</h3>\r\n                <p style=\'margin: 5px 0;\'><strong>Booking ID:</strong> #28</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Service:</strong> Aroma Treatment</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Date:</strong> 2026-03-11</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Time:</strong> 10:00</p>\r\n                <p style=\'margin: 5px 0;\'><strong>Price:</strong> $499.00</p>\r\n            </div>\r\n            \r\n            <div style=\'background-color: #f0f0f0; padding: 15px; border-radius: 4px; margin: 20px 0;\'>\r\n                <h4 style=\'color: #333; margin: 0 0 10px 0;\'>Salon Information</h4>\r\n                <p style=\'margin: 5px 0;\'><strong>ABBING SALON </strong></p>\r\n                <p style=\'margin: 5px 0;\'>📞 09462192609</p>\r\n                <p style=\'margin: 5px 0;\'>📧 infoabing@salon.com</p>\r\n            </div>\r\n            \r\n            <p style=\'color: #999; font-size: 12px; margin-top: 20px;\'>\r\n                Please arrive 10 minutes early. If you need to reschedule or cancel, please contact us as soon as possible.\r\n            </p>\r\n        </div>\r\n    </body>\r\n    </html>\r\n    ', 'high', 'sent', 0, '2026-03-10 01:25:28', '2026-03-10 01:25:31', NULL),
+(59, 'infoabing@salon.com', 'New Booking - sdsd', '\r\n    <html>\r\n    <body style=\'font-family: Arial, sans-serif;\'>\r\n        <div style=\'background-color: white; padding: 20px; border-radius: 8px;\'>\r\n            <h2 style=\'color: #333;\'>New Booking Received</h2>\r\n            \r\n            <div style=\'background-color: #f9f9f9; padding: 15px; border-radius: 4px;\'>\r\n                <p><strong>Client Name:</strong> sdsd</p>\r\n                <p><strong>Email:</strong> sirtablanza@gmail.com</p>\r\n                <p><strong>Phone:</strong> 09309414365</p>\r\n                <p><strong>Service:</strong> Aroma Treatment</p>\r\n                <p><strong>Date:</strong> 2026-03-11</p>\r\n                <p><strong>Time:</strong> 10:00</p>\r\n            </div>\r\n        </div>\r\n    </body>\r\n    </html>\r\n    ', 'high', 'sent', 0, '2026-03-10 01:25:31', '2026-03-10 01:25:35', NULL),
+(60, 'sirtablanza@gmail.com', 'Booking Confirmation - ABBING SALON', '<html><body style=\'font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;\'><div style=\'background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\'><h2 style=\'color: #333; text-align: center;\'>Booking Confirmation</h2><p style=\'color: #666; font-size: 14px;\'>Dear ROMAR TABLANZA,</p><p style=\'color: #666; font-size: 14px;\'>Thank you for booking with us! Your appointment has been confirmed.</p><div style=\'background-color: #f9f9f9; padding: 15px; border-left: 4px solid #8b5cf6; margin: 20px 0;\'><h3 style=\'color: #333; margin: 0 0 10px 0;\'>Booking Details</h3><p style=\'margin: 5px 0;\'><strong>Booking ID:</strong> #29</p><p style=\'margin: 5px 0;\'><strong>Service:</strong> Semi Rebond</p><p style=\'margin: 5px 0;\'><strong>Date:</strong> 2026-03-31</p><p style=\'margin: 5px 0;\'><strong>Time:</strong> 09:00</p><p style=\'margin: 5px 0;\'><strong>Price:</strong> $699.00</p></div><div style=\'background-color: #f0f0f0; padding: 15px; border-radius: 4px; margin: 20px 0;\'><h4 style=\'color: #333; margin: 0 0 10px 0;\'>Salon Information</h4><p style=\'margin: 5px 0;\'><strong>ABBING SALON </strong></p><p style=\'margin: 5px 0;\'>📞 09462192609</p><p style=\'margin: 5px 0;\'>📧 infoabing@salon.com</p></div><p style=\'color: #999; font-size: 12px; margin-top: 20px;\'>Please arrive 10 minutes early. If you need to reschedule or cancel, please contact us as soon as possible.</p></div></body></html>', 'high', 'sent', 0, '2026-03-10 01:32:27', '2026-03-10 01:32:31', NULL),
+(61, 'infoabing@salon.com', 'New Booking - ROMAR TABLANZA', '<html><body style=\'font-family: Arial, sans-serif;\'><div style=\'background-color: white; padding: 20px; border-radius: 8px;\'><h2 style=\'color: #333;\'>New Booking Received</h2><div style=\'background-color: #f9f9f9; padding: 15px; border-radius: 4px;\'><p><strong>Client Name:</strong> ROMAR TABLANZA</p><p><strong>Email:</strong> sirtablanza@gmail.com</p><p><strong>Phone:</strong> 09309414365</p><p><strong>Service:</strong> Semi Rebond</p><p><strong>Date:</strong> 2026-03-31</p><p><strong>Time:</strong> 09:00</p></div></div></body></html>', 'high', 'sent', 0, '2026-03-10 01:32:31', '2026-03-10 01:32:36', NULL),
+(62, 'sirtablanza@gmail.com', 'Booking Confirmation - ABBING SALON', '<html><body style=\'font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;\'><div style=\'background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\'><h2 style=\'color: #333; text-align: center;\'>Booking Confirmation</h2><p style=\'color: #666; font-size: 14px;\'>Dear ROMAR TABLANZA,</p><p style=\'color: #666; font-size: 14px;\'>Thank you for booking with us! Your appointment has been confirmed.</p><div style=\'background-color: #f9f9f9; padding: 15px; border-left: 4px solid #8b5cf6; margin: 20px 0;\'><h3 style=\'color: #333; margin: 0 0 10px 0;\'>Booking Details</h3><p style=\'margin: 5px 0;\'><strong>Booking ID:</strong> #30</p><p style=\'margin: 5px 0;\'><strong>Service:</strong> Cellodax Treatment</p><p style=\'margin: 5px 0;\'><strong>Date:</strong> 2026-03-12</p><p style=\'margin: 5px 0;\'><strong>Time:</strong> 14:00</p><p style=\'margin: 5px 0;\'><strong>Price:</strong> ₱499.00</p></div><div style=\'background-color: #f0f0f0; padding: 15px; border-radius: 4px; margin: 20px 0;\'><h4 style=\'color: #333; margin: 0 0 10px 0;\'>Salon Information</h4><p style=\'margin: 5px 0;\'><strong>ABBING SALON </strong></p><p style=\'margin: 5px 0;\'>📞 09462192609</p><p style=\'margin: 5px 0;\'>📧 infoabing@salon.com</p></div><p style=\'color: #999; font-size: 12px; margin-top: 20px;\'>Please arrive 10 minutes early. If you need to reschedule or cancel, please contact us as soon as possible.</p></div></body></html>', 'high', 'sent', 0, '2026-03-10 01:37:40', '2026-03-10 01:37:44', NULL),
+(63, 'infoabing@salon.com', 'New Booking - ROMAR TABLANZA', '<html><body style=\'font-family: Arial, sans-serif;\'><div style=\'background-color: white; padding: 20px; border-radius: 8px;\'><h2 style=\'color: #333;\'>New Booking Received</h2><div style=\'background-color: #f9f9f9; padding: 15px; border-radius: 4px;\'><p><strong>Client Name:</strong> ROMAR TABLANZA</p><p><strong>Email:</strong> sirtablanza@gmail.com</p><p><strong>Phone:</strong> 09309414365</p><p><strong>Service:</strong> Cellodax Treatment</p><p><strong>Date:</strong> 2026-03-12</p><p><strong>Time:</strong> 14:00</p></div></div></body></html>', 'high', 'sent', 0, '2026-03-10 01:37:44', '2026-03-10 01:37:48', NULL),
+(64, 'davidxspncr13@gmail.com', 'Booking Confirmation - ABBING SALON', '<html><body style=\'font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;\'><div style=\'background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\'><h2 style=\'color: #333; text-align: center;\'>Booking Confirmation</h2><p style=\'color: #666; font-size: 14px;\'>Dear dasfsdfsdf,</p><p style=\'color: #666; font-size: 14px;\'>Thank you for booking with us! Your appointment has been confirmed.</p><div style=\'background-color: #f9f9f9; padding: 15px; border-left: 4px solid #8b5cf6; margin: 20px 0;\'><h3 style=\'color: #333; margin: 0 0 10px 0;\'>Booking Details</h3><p style=\'margin: 5px 0;\'><strong>Booking ID:</strong> #31</p><p style=\'margin: 5px 0;\'><strong>Service:</strong> Hair Reborn</p><p style=\'margin: 5px 0;\'><strong>Date:</strong> 2026-03-11</p><p style=\'margin: 5px 0;\'><strong>Time:</strong> 13:30</p><p style=\'margin: 5px 0;\'><strong>Price:</strong> ₱699.00</p></div><div style=\'background-color: #f0f0f0; padding: 15px; border-radius: 4px; margin: 20px 0;\'><h4 style=\'color: #333; margin: 0 0 10px 0;\'>Salon Information</h4><p style=\'margin: 5px 0;\'><strong>ABBING SALON </strong></p><p style=\'margin: 5px 0;\'>📞 09462192609</p><p style=\'margin: 5px 0;\'>📧 infoabing@salon.com</p></div><p style=\'color: #999; font-size: 12px; margin-top: 20px;\'>Please arrive 10 minutes early. If you need to reschedule or cancel, please contact us as soon as possible.</p></div></body></html>', 'high', 'sent', 0, '2026-03-10 02:52:48', '2026-03-10 02:52:52', NULL),
+(65, 'infoabing@salon.com', 'New Booking - dasfsdfsdf', '<html><body style=\'font-family: Arial, sans-serif;\'><div style=\'background-color: white; padding: 20px; border-radius: 8px;\'><h2 style=\'color: #333;\'>New Booking Received</h2><div style=\'background-color: #f9f9f9; padding: 15px; border-radius: 4px;\'><p><strong>Client Name:</strong> dasfsdfsdf</p><p><strong>Email:</strong> davidxspncr13@gmail.com</p><p><strong>Phone:</strong> 09309414365</p><p><strong>Service:</strong> Hair Reborn</p><p><strong>Date:</strong> 2026-03-11</p><p><strong>Time:</strong> 13:30</p></div></div></body></html>', 'high', 'sent', 0, '2026-03-10 02:52:52', '2026-03-10 02:52:56', NULL),
+(66, 'tablanza1991@gmail.com', 'Booking Confirmation - ABBING SALON', '<html><body style=\'font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;\'><div style=\'background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\'><h2 style=\'color: #333; text-align: center;\'>Booking Confirmation</h2><p style=\'color: #666; font-size: 14px;\'>Dear ROMAR TABLANZA,</p><p style=\'color: #666; font-size: 14px;\'>Thank you for booking with us! Your appointment has been confirmed.</p><div style=\'background-color: #f9f9f9; padding: 15px; border-left: 4px solid #8b5cf6; margin: 20px 0;\'><h3 style=\'color: #333; margin: 0 0 10px 0;\'>Booking Details</h3><p style=\'margin: 5px 0;\'><strong>Booking ID:</strong> #32</p><p style=\'margin: 5px 0;\'><strong>Service:</strong> Aroma Treatment</p><p style=\'margin: 5px 0;\'><strong>Date:</strong> 2026-03-12</p><p style=\'margin: 5px 0;\'><strong>Time:</strong> 09:00</p><p style=\'margin: 5px 0;\'><strong>Price:</strong> ₱499.00</p></div><div style=\'background-color: #f0f0f0; padding: 15px; border-radius: 4px; margin: 20px 0;\'><h4 style=\'color: #333; margin: 0 0 10px 0;\'>Salon Information</h4><p style=\'margin: 5px 0;\'><strong>ABBING SALON </strong></p><p style=\'margin: 5px 0;\'>📞 09462192609</p><p style=\'margin: 5px 0;\'>📧 infoabing@salon.com</p></div><p style=\'color: #999; font-size: 12px; margin-top: 20px;\'>Please arrive 10 minutes early. If you need to reschedule or cancel, please contact us as soon as possible.</p></div></body></html>', 'high', 'sent', 0, '2026-03-10 03:27:59', '2026-03-10 03:28:03', NULL),
+(67, 'infoabing@salon.com', 'New Booking - ROMAR TABLANZA', '<html><body style=\'font-family: Arial, sans-serif;\'><div style=\'background-color: white; padding: 20px; border-radius: 8px;\'><h2 style=\'color: #333;\'>New Booking Received</h2><div style=\'background-color: #f9f9f9; padding: 15px; border-radius: 4px;\'><p><strong>Client Name:</strong> ROMAR TABLANZA</p><p><strong>Email:</strong> tablanza1991@gmail.com</p><p><strong>Phone:</strong> 09309414365</p><p><strong>Service:</strong> Aroma Treatment</p><p><strong>Date:</strong> 2026-03-12</p><p><strong>Time:</strong> 09:00</p></div></div></body></html>', 'high', 'sent', 0, '2026-03-10 03:28:03', '2026-03-10 03:28:07', NULL),
+(68, 'tablanza1991@gmail.com', 'Booking Confirmation - ABBING SALON', '<html><body style=\'font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;\'><div style=\'background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\'><h2 style=\'color: #333; text-align: center;\'>Booking Confirmation</h2><p style=\'color: #666; font-size: 14px;\'>Dear ROMAR TABLANZA,</p><p style=\'color: #666; font-size: 14px;\'>Thank you for booking with us! Your appointment has been confirmed.</p><div style=\'background-color: #f9f9f9; padding: 15px; border-left: 4px solid #8b5cf6; margin: 20px 0;\'><h3 style=\'color: #333; margin: 0 0 10px 0;\'>Booking Details</h3><p style=\'margin: 5px 0;\'><strong>Booking ID:</strong> #33</p><p style=\'margin: 5px 0;\'><strong>Service:</strong> Aroma Treatment</p><p style=\'margin: 5px 0;\'><strong>Date:</strong> 2026-03-12</p><p style=\'margin: 5px 0;\'><strong>Time:</strong> 10:00</p><p style=\'margin: 5px 0;\'><strong>Price:</strong> ₱499.00</p></div><div style=\'background-color: #f0f0f0; padding: 15px; border-radius: 4px; margin: 20px 0;\'><h4 style=\'color: #333; margin: 0 0 10px 0;\'>Salon Information</h4><p style=\'margin: 5px 0;\'><strong>ABBING SALON </strong></p><p style=\'margin: 5px 0;\'>📞 09462192609</p><p style=\'margin: 5px 0;\'>📧 infoabing@salon.com</p></div><p style=\'color: #999; font-size: 12px; margin-top: 20px;\'>Please arrive 10 minutes early. If you need to reschedule or cancel, please contact us as soon as possible.</p></div></body></html>', 'high', 'sent', 0, '2026-03-10 03:28:40', '2026-03-10 03:28:44', NULL),
+(69, 'infoabing@salon.com', 'New Booking - ROMAR TABLANZA', '<html><body style=\'font-family: Arial, sans-serif;\'><div style=\'background-color: white; padding: 20px; border-radius: 8px;\'><h2 style=\'color: #333;\'>New Booking Received</h2><div style=\'background-color: #f9f9f9; padding: 15px; border-radius: 4px;\'><p><strong>Client Name:</strong> ROMAR TABLANZA</p><p><strong>Email:</strong> tablanza1991@gmail.com</p><p><strong>Phone:</strong> 09309414365</p><p><strong>Service:</strong> Aroma Treatment</p><p><strong>Date:</strong> 2026-03-12</p><p><strong>Time:</strong> 10:00</p></div></div></body></html>', 'high', 'sent', 0, '2026-03-10 03:28:44', '2026-03-10 03:28:48', NULL),
+(70, 'tablanza1991@gmail.com', 'Registration Confirmation - ABBING SALON', '<html><body style=\'font-family: \"Open Sans\", sans-serif; background-color: #f8f9fa; padding: 20px;\'>\r\n        <div style=\'max-width: 600px; margin: 0 auto; background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eee;\'>\r\n            <div style=\'background-color: #81c408; padding: 30px; text-align: center; color: white;\'>\r\n                <h1 style=\'margin: 0; font-family: \"Raleway\", sans-serif; font-size: 24px; font-weight: 800; letter-spacing: 1px;\'>ABBING SALON </h1>\r\n                <p style=\'margin: 10px 0 0 0; opacity: 0.9;\'>Registration Confirmation</p>\r\n            </div>\r\n            <div style=\'padding: 40px;\'>\r\n                <h2 style=\'color: #2c3e50; font-size: 20px; margin-bottom: 20px;\'>Hello ROMAR TABLANZA,</h2>\r\n                <p style=\'color: #5d6d7e; line-height: 1.6;\'>Your appointment has been successfully registered. We look forward to providing you with a premium beauty experience.</p>\r\n                \r\n                <div style=\'background-color: #fcfdf9; border: 1px dashed #81c408; padding: 25px; border-radius: 8px; margin: 30px 0;\'>\r\n                    <h3 style=\'color: #2c3e50; margin: 0 0 15px 0; font-size: 16px; border-bottom: 2px solid #81c408; display: inline-block; padding-bottom: 5px;\'>Appointment Summary</h3>\r\n                    <table style=\'width: 100%; color: #5d6d7e; font-size: 15px;\'>\r\n                        <tr><td style=\'padding: 8px 0;\'><strong>Reference ID:</strong></td><td style=\'padding: 8px 0; color: #81c408; font-weight: bold;\'>#34</td></tr>\r\n                        <tr><td style=\'padding: 8px 0;\'><strong>Service:</strong></td><td style=\'padding: 8px 0;\'>Hair Cut Style</td></tr>\r\n                        <tr><td style=\'padding: 8px 0;\'><strong>Date:</strong></td><td style=\'padding: 8px 0;\'>2026-03-12</td></tr>\r\n                        <tr><td style=\'padding: 8px 0;\'><strong>Time:</strong></td><td style=\'padding: 8px 0;\'>17:30</td></tr>\r\n                        <tr><td style=\'padding: 8px 0;\'><strong>Price:</strong></td><td style=\'padding: 8px 0; font-weight: bold; color: #333;\'>₱150.00</td></tr>\r\n                    </table>\r\n                </div>\r\n\r\n                <div style=\'background-color: #f8f9fa; padding: 20px; border-radius: 8px;\'>\r\n                    <p style=\'margin: 0 0 10px 0; font-weight: bold; color: #2c3e50;\'>Salon Details:</p>\r\n                    <p style=\'margin: 5px 0; color: #5d6d7e; font-size: 14px;\'>📍 Gemorafon Building Brgy. 1 Pob., Hinoba-an, Negros Occidental</p>\r\n                    <p style=\'margin: 5px 0; color: #5d6d7e; font-size: 14px;\'>📞 09462192609</p>\r\n                    <p style=\'margin: 5px 0; color: #5d6d7e; font-size: 14px;\'>📧 infoabing@salon.com</p>\r\n                </div>\r\n\r\n                <p style=\'color: #95a5a6; font-size: 13px; margin-top: 30px; text-align: center; font-style: italic;\'>Please arrive 10 minutes early. For cancellations, please call us 24 hours in advance.</p>\r\n            </div>\r\n            <div style=\'background-color: #f8f9fa; padding: 20px; text-align: center; border-top: 1px solid #eee;\'>\r\n                <p style=\'margin: 0; color: #bdc3c7; font-size: 12px;\'>&copy; 2026 ABBING SALON . All rights reserved.</p>\r\n            </div>\r\n        </div>\r\n    </body></html>', 'high', 'sent', 0, '2026-03-10 03:31:54', '2026-03-10 03:31:58', NULL),
+(71, 'infoabing@salon.com', 'New Registration - ROMAR TABLANZA', '<html><body style=\'font-family: sans-serif; background-color: #f4f4f4; padding: 20px;\'>\r\n        <div style=\'background-color: white; padding: 25px; border-radius: 8px; border-top: 4px solid #81c408;\'>\r\n            <h2 style=\'color: #333; margin-top: 0;\'>New Registration Alert</h2>\r\n            <div style=\'background-color: #f9f9f9; padding: 20px; border-radius: 4px;\'>\r\n                <p style=\'margin: 10px 0;\'><strong>Client:</strong> ROMAR TABLANZA</p>\r\n                <p style=\'margin: 10px 0;\'><strong>Email:</strong> <a href=\'mailto:tablanza1991@gmail.com\'>tablanza1991@gmail.com</a></p>\r\n                <p style=\'margin: 10px 0;\'><strong>Phone:</strong> <a href=\'tel:09309414365\'>09309414365</a></p>\r\n                <p style=\'margin: 10px 0; color: #81c408;\'><strong>Service:</strong> Hair Cut Style</p>\r\n                <p style=\'margin: 10px 0;\'><strong>Date:</strong> 2026-03-12</p>\r\n                <p style=\'margin: 10px 0;\'><strong>Time:</strong> 17:30</p>\r\n            </div>\r\n            <p style=\'margin-top: 20px; text-align: center;\'><a href=\'http://localhost/salon_booking/admin/bookings.php\' style=\'background-color: #81c408; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;\'>View in Admin Panel</a></p>\r\n        </div>\r\n    </body></html>', 'high', 'sent', 0, '2026-03-10 03:31:58', '2026-03-10 03:32:02', NULL),
+(72, 'sirtablanza@gmail.com', 'Registration Confirmation - ABBING SALON', '<html><body style=\'font-family: \"Open Sans\", sans-serif; background-color: #f8f9fa; padding: 20px;\'>\r\n        <div style=\'max-width: 600px; margin: 0 auto; background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eee;\'>\r\n            <div style=\'background-color: #81c408; padding: 30px; text-align: center; color: white;\'>\r\n                <h1 style=\'margin: 0; font-family: \"Raleway\", sans-serif; font-size: 24px; font-weight: 800; letter-spacing: 1px;\'>ABBING SALON </h1>\r\n                <p style=\'margin: 10px 0 0 0; opacity: 0.9;\'>Registration Confirmation</p>\r\n            </div>\r\n            <div style=\'padding: 40px;\'>\r\n                <h2 style=\'color: #2c3e50; font-size: 20px; margin-bottom: 20px;\'>Hello SIR TABLANZA,</h2>\r\n                <p style=\'color: #5d6d7e; line-height: 1.6;\'>Your appointment has been successfully registered. We look forward to providing you with a premium beauty experience.</p>\r\n                \r\n                <div style=\'background-color: #fcfdf9; border: 1px dashed #81c408; padding: 25px; border-radius: 8px; margin: 30px 0;\'>\r\n                    <h3 style=\'color: #2c3e50; margin: 0 0 15px 0; font-size: 16px; border-bottom: 2px solid #81c408; display: inline-block; padding-bottom: 5px;\'>Appointment Summary</h3>\r\n                    <table style=\'width: 100%; color: #5d6d7e; font-size: 15px;\'>\r\n                        <tr><td style=\'padding: 8px 0;\'><strong>Reference ID:</strong></td><td style=\'padding: 8px 0; color: #81c408; font-weight: bold;\'>#35</td></tr>\r\n                        <tr><td style=\'padding: 8px 0;\'><strong>Service:</strong></td><td style=\'padding: 8px 0;\'>Aroma Treatment</td></tr>\r\n                        <tr><td style=\'padding: 8px 0;\'><strong>Date:</strong></td><td style=\'padding: 8px 0;\'>2026-03-12</td></tr>\r\n                        <tr><td style=\'padding: 8px 0;\'><strong>Time:</strong></td><td style=\'padding: 8px 0;\'>14:00</td></tr>\r\n                        <tr><td style=\'padding: 8px 0;\'><strong>Price:</strong></td><td style=\'padding: 8px 0; font-weight: bold; color: #333;\'>₱499.00</td></tr>\r\n                    </table>\r\n                </div>\r\n\r\n                <div style=\'background-color: #f8f9fa; padding: 20px; border-radius: 8px;\'>\r\n                    <p style=\'margin: 0 0 10px 0; font-weight: bold; color: #2c3e50;\'>Salon Details:</p>\r\n                    <p style=\'margin: 5px 0; color: #5d6d7e; font-size: 14px;\'>📍 Gemorafon Building Brgy. 1 Pob., Hinoba-an, Negros Occidental</p>\r\n                    <p style=\'margin: 5px 0; color: #5d6d7e; font-size: 14px;\'>📞 09462192609</p>\r\n                    <p style=\'margin: 5px 0; color: #5d6d7e; font-size: 14px;\'>📧 infoabing@salon.com</p>\r\n                </div>\r\n\r\n                <p style=\'color: #95a5a6; font-size: 13px; margin-top: 30px; text-align: center; font-style: italic;\'>Please arrive 10 minutes early. For cancellations, please call us 24 hours in advance.</p>\r\n            </div>\r\n            <div style=\'background-color: #f8f9fa; padding: 20px; text-align: center; border-top: 1px solid #eee;\'>\r\n                <p style=\'margin: 0; color: #bdc3c7; font-size: 12px;\'>&copy; 2026 ABBING SALON . All rights reserved.</p>\r\n            </div>\r\n        </div>\r\n    </body></html>', 'high', 'sent', 0, '2026-03-10 03:43:03', '2026-03-10 03:43:07', NULL);
+INSERT INTO `email_queue` (`id`, `to_email`, `subject`, `body`, `priority`, `status`, `attempts`, `created_at`, `sent_at`, `error_message`) VALUES
+(73, 'infoabing@salon.com', 'New Registration - SIR TABLANZA', '<html><body style=\'font-family: sans-serif; background-color: #f4f4f4; padding: 20px;\'>\r\n        <div style=\'background-color: white; padding: 25px; border-radius: 8px; border-top: 4px solid #81c408;\'>\r\n            <h2 style=\'color: #333; margin-top: 0;\'>New Registration Alert</h2>\r\n            <div style=\'background-color: #f9f9f9; padding: 20px; border-radius: 4px;\'>\r\n                <p style=\'margin: 10px 0;\'><strong>Client:</strong> SIR TABLANZA</p>\r\n                <p style=\'margin: 10px 0;\'><strong>Email:</strong> <a href=\'mailto:sirtablanza@gmail.com\'>sirtablanza@gmail.com</a></p>\r\n                <p style=\'margin: 10px 0;\'><strong>Phone:</strong> <a href=\'tel:091022334687\'>091022334687</a></p>\r\n                <p style=\'margin: 10px 0; color: #81c408;\'><strong>Service:</strong> Aroma Treatment</p>\r\n                <p style=\'margin: 10px 0;\'><strong>Date:</strong> 2026-03-12</p>\r\n                <p style=\'margin: 10px 0;\'><strong>Time:</strong> 14:00</p>\r\n            </div>\r\n            <p style=\'margin-top: 20px; text-align: center;\'><a href=\'http://localhost/salon_booking/admin/bookings.php\' style=\'background-color: #81c408; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;\'>View in Admin Panel</a></p>\r\n        </div>\r\n    </body></html>', 'high', 'sent', 0, '2026-03-10 03:43:07', '2026-03-10 03:43:11', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `inventory`
+--
+
+CREATE TABLE `inventory` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `price` decimal(10,2) NOT NULL,
+  `stock` int(11) NOT NULL DEFAULT 0,
+  `image` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inventory`
+--
+
+INSERT INTO `inventory` (`id`, `name`, `description`, `price`, `stock`, `image`, `created_at`, `updated_at`) VALUES
+(1, 'Bblunt Intense Moisture Hair', 'Bblunt Intense Moisture Hair Combo | Shampoo + Conditioner + Hair Mask | Moisturizes &amp;amp; Hydrates | Deeply Nourishes | Adds Salon-Like Shine | For Men &amp;amp; Women | 300 ml + 250 g + 250 g', 648.00, 5, 'product_1773110306_9171.jpg', '2026-03-10 02:26:00', '2026-03-10 02:46:38'),
+(2, 'Argan Oil Shampoo and Conditioner Set', 'Argan Oil Shampoo and Conditioner Set - Sulfate-Free Formula with Nourishing Moroccan Oil and Keratin -for All Hair, Curly or Straight - Hydrate Repair Defy Frizz for Salon-like Results!16 Fl Oz 2 PK', 100.00, 12, 'product_1773110870_2302.jpg', '2026-03-10 02:47:50', '2026-03-10 02:47:50');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sales`
+--
+
+CREATE TABLE `sales` (
+  `id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `total_price` decimal(10,2) NOT NULL,
+  `sale_date` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `sales`
+--
+
+INSERT INTO `sales` (`id`, `product_id`, `quantity`, `total_price`, `sale_date`) VALUES
+(1, 1, 1, 1212.00, '2026-03-10 02:27:00');
 
 -- --------------------------------------------------------
 
@@ -445,23 +511,76 @@ CREATE TABLE `services` (
 --
 
 INSERT INTO `services` (`service_id`, `name`, `description`, `duration`, `price`, `category`, `is_active`, `created_at`, `updated_at`, `image`, `image_original`, `image_mime`, `image_size`, `image_uploaded_at`, `image_uploaded_by`) VALUES
-(1, 'Hair Cut', 'Professional hair cutting service with consultation', 30, 25.00, 'Hair', 1, '2026-02-19 09:24:36', '2026-02-19 09:24:36', NULL, NULL, NULL, NULL, NULL, NULL),
+(1, 'Hair Cut', 'Professional hair cutting service with consultation', 30, 25.00, 'Hair', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:43', NULL, NULL, NULL, NULL, NULL, NULL),
 (2, 'Hair Coloring', 'Full head color treatment with premium products', 60, 60.00, 'Hair', 0, '2026-02-19 09:24:36', '2026-02-20 06:41:27', NULL, NULL, NULL, NULL, NULL, NULL),
-(3, 'Hair Styling', 'Professional styling for special occasions', 45, 45.00, 'Hair', 1, '2026-02-19 09:24:36', '2026-02-19 09:24:36', NULL, NULL, NULL, NULL, NULL, NULL),
-(4, 'Manicure', 'Professional nail care and polish application', 45, 35.00, 'Nails', 1, '2026-02-19 09:24:36', '2026-02-19 09:24:36', NULL, NULL, NULL, NULL, NULL, NULL),
-(5, 'Pedicure', 'Premium foot care and nail treatment', 45, 40.00, 'Nails', 1, '2026-02-19 09:24:36', '2026-02-19 09:24:36', NULL, NULL, NULL, NULL, NULL, NULL),
-(6, 'Gel Manicure', 'Long-lasting gel nail treatment', 60, 50.00, 'Nails', 1, '2026-02-19 09:24:36', '2026-02-19 09:24:36', NULL, NULL, NULL, NULL, NULL, NULL),
-(7, 'Facial Treatment', 'Complete facial rejuvenation and cleansing', 60, 75.00, 'Facial', 1, '2026-02-19 09:24:36', '2026-02-19 09:24:36', NULL, NULL, NULL, NULL, NULL, NULL),
-(8, 'Acne Facial', 'Specialized acne treatment facial', 45, 55.00, '', 1, '2026-02-19 09:24:36', '2026-02-20 06:10:38', 'service_1771567838_6236.png', NULL, NULL, NULL, NULL, NULL),
-(9, 'Anti-Aging Facial', 'Advanced anti-aging treatment', 60, 85.00, '', 1, '2026-02-19 09:24:36', '2026-02-20 06:10:50', 'service_1771567850_9381.png', NULL, NULL, NULL, NULL, NULL),
-(10, 'Hair Spa', 'Deep conditioning and scalp treatment', 45, 50.00, '', 1, '2026-02-19 09:24:36', '2026-02-20 06:03:45', 'service_1771567425_3126.png', NULL, NULL, NULL, NULL, NULL),
-(11, 'Eyebrow Threading', 'Professional eyebrow shaping and threading', 20, 15.00, 'Threading', 1, '2026-02-19 09:24:36', '2026-02-19 09:24:36', NULL, NULL, NULL, NULL, NULL, NULL),
-(12, 'Eyelash Extensions', 'Semi-permanent eyelash extension application', 60, 70.00, 'Extensions', 1, '2026-02-19 09:24:36', '2026-02-19 09:24:36', NULL, NULL, NULL, NULL, NULL, NULL),
-(13, 'Bridal Package', 'Complete bridal makeup and hair styling', 120, 200.00, 'Bridal', 1, '2026-02-19 09:24:36', '2026-02-19 09:24:36', NULL, NULL, NULL, NULL, NULL, NULL),
-(14, 'Waxing - Full Body', 'Complete body waxing service', 90, 120.00, 'Waxing', 1, '2026-02-19 09:24:36', '2026-02-19 09:24:36', NULL, NULL, NULL, NULL, NULL, NULL),
-(15, 'Massage Therapy', 'Relaxing full-body massage', 60, 65.00, 'Massage', 1, '2026-02-19 09:24:36', '2026-02-19 09:24:36', NULL, NULL, NULL, NULL, NULL, NULL),
+(3, 'Hair Styling', 'Professional styling for special occasions', 45, 45.00, 'Hair', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:55', NULL, NULL, NULL, NULL, NULL, NULL),
+(4, 'Manicure', 'Professional nail care and polish application', 45, 35.00, 'Nails', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:53', NULL, NULL, NULL, NULL, NULL, NULL),
+(5, 'Pedicure', 'Premium foot care and nail treatment', 45, 40.00, 'Nails', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:50', NULL, NULL, NULL, NULL, NULL, NULL),
+(6, 'Gel Manicure', 'Long-lasting gel nail treatment', 60, 50.00, 'Nails', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:40', NULL, NULL, NULL, NULL, NULL, NULL),
+(7, 'Facial Treatment', 'Complete facial rejuvenation and cleansing', 60, 75.00, 'Facial', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:38', NULL, NULL, NULL, NULL, NULL, NULL),
+(8, 'Acne Facial', 'Specialized acne treatment facial', 45, 55.00, '', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:30', 'service_1771567838_6236.png', NULL, NULL, NULL, NULL, NULL),
+(9, 'Anti-Aging Facial', 'Advanced anti-aging treatment', 60, 85.00, '', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:32', 'service_1771567850_9381.png', NULL, NULL, NULL, NULL, NULL),
+(10, 'Hair Spa', 'Deep conditioning and scalp treatment', 45, 50.00, '', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:45', 'service_1771567425_3126.png', NULL, NULL, NULL, NULL, NULL),
+(11, 'Eyebrow Threading', 'Professional eyebrow shaping and threading', 20, 15.00, 'Threading', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:35', NULL, NULL, NULL, NULL, NULL, NULL),
+(12, 'Eyelash Extensions', 'Semi-permanent eyelash extension application', 60, 70.00, 'Extensions', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:36', NULL, NULL, NULL, NULL, NULL, NULL),
+(13, 'Bridal Package', 'Complete bridal makeup and hair styling', 120, 200.00, 'Bridal', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:33', NULL, NULL, NULL, NULL, NULL, NULL),
+(14, 'Waxing - Full Body', 'Complete body waxing service', 90, 120.00, 'Waxing', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:48', NULL, NULL, NULL, NULL, NULL, NULL),
+(15, 'Massage Therapy', 'Relaxing full-body massage', 60, 65.00, 'Massage', 0, '2026-02-19 09:24:36', '2026-03-10 01:13:51', NULL, NULL, NULL, NULL, NULL, NULL),
 (16, 'dsdsd', 'dfsdf', 30, 1234.00, 'dfsdf', 0, '2026-02-20 00:44:58', '2026-02-20 01:01:54', NULL, NULL, NULL, NULL, NULL, NULL),
-(17, 'hair', '', 30, 100.00, 'Hair', 1, '2026-02-20 05:52:33', '2026-02-20 05:52:33', NULL, NULL, NULL, NULL, NULL, NULL);
+(17, 'hair', '', 30, 100.00, 'Hair', 0, '2026-02-20 05:52:33', '2026-03-10 01:13:41', NULL, NULL, NULL, NULL, NULL, NULL),
+(18, 'Rebond w/ Brazilian (Long Hair)', 'Complete rebonding with Brazilian treatment for long hair.', 180, 1499.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(19, 'Rebond w/ Brazilian (Short Hair)', 'Complete rebonding with Brazilian treatment for shoulder level hair.', 120, 999.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(20, 'Semi Rebond', 'Semi rebonding treatment for natural straight look.', 120, 699.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(21, 'Hair Reborn', 'Deep restoration and rebirth treatment for damaged hair.', 90, 699.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(22, 'Hair Color (Plain)', 'Single process hair coloring.', 60, 500.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(23, 'Hair Color with Balayage', 'Premium hair color combined with balayage technique.', 150, 1499.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(24, 'Balayage', 'Hand-painted hair highlights for a natural look.', 120, 799.00, '', 1, '2026-03-10 01:18:02', '2026-03-10 02:51:08', 'service_1773111068_3478.jpg', NULL, NULL, NULL, NULL, NULL),
+(25, 'Hair Highlights', 'Classic hair highlighting service.', 90, 499.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(26, 'Brazilian Blowout', 'Smooth and frizz-free hair treatment.', 90, 499.00, '', 1, '2026-03-10 01:18:02', '2026-03-10 04:59:00', 'service_1773118740_2664.jpg', NULL, NULL, NULL, NULL, NULL),
+(27, 'Cellodax Treatment', 'Specialized hair treatment for extra shine and strength.', 60, 499.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(28, 'Aroma Treatment', 'Relaxing aromatic hair and scalp treatment.', 60, 499.00, '', 1, '2026-03-10 01:18:02', '2026-03-10 02:50:18', 'service_1773111018_7578.jpg', NULL, NULL, NULL, NULL, NULL),
+(29, 'Hair Mask', 'Deep conditioning hair mask treatment.', 45, 499.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(30, 'Hot Oil', 'Classic hot oil treatment for hair health.', 45, 499.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(31, 'Hair Cut Style', 'Professional hair styling and cutting.', 30, 150.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(32, 'Senior Hair Cut', 'Discounted hair cut for senior citizens.', 30, 70.00, 'Hair', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(33, 'Hair and Makeup', 'Full face makeup and hair styling for events.', 90, 500.00, 'Makeup', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL),
+(34, 'Lash Extension', 'Semi-permanent eyelash extensions.', 60, 300.00, 'Extensions', 1, '2026-03-10 01:18:02', '2026-03-10 01:18:02', NULL, NULL, NULL, NULL, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `settings`
+--
+
+CREATE TABLE `settings` (
+  `setting_key` varchar(100) NOT NULL,
+  `setting_value` text DEFAULT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `settings`
+--
+
+INSERT INTO `settings` (`setting_key`, `setting_value`, `updated_at`) VALUES
+('from_email', 'johnreyboaquina@gmail.com', '2026-03-10 01:13:25'),
+('from_name', 'Salon Booking System', '2026-03-10 01:13:25'),
+('google_client_id', '', '2026-03-10 01:20:55'),
+('google_client_secret', '', '2026-03-10 01:20:55'),
+('google_refresh_token', '', '2026-03-10 01:20:55'),
+('hero_slide_1', 'images/uploads/slide_1_1773108192.jpg', '2026-03-10 02:03:12'),
+('hero_slide_2', 'images/uploads/slide_2_1773111259.jpg', '2026-03-10 02:54:19'),
+('hero_slide_3', 'images/uploads/slide_3_1773111259.jpg', '2026-03-10 02:54:19'),
+('salon_address', 'Gemorafon Building Brgy. 1 Pob., Hinoba-an, Negros Occidental', '2026-03-10 01:23:54'),
+('salon_email', 'infoabing@salon.com', '2026-03-10 01:13:25'),
+('salon_name', 'ABING SALON ', '2026-03-10 05:00:43'),
+('salon_name_bottom', 'SALON', '2026-03-10 02:01:21'),
+('salon_name_top', 'ABING\'S', '2026-03-10 05:01:55'),
+('salon_phone', '09462192609', '2026-03-10 01:21:37'),
+('smtp_host', 'smtp.gmail.com', '2026-03-10 01:13:25'),
+('smtp_pass', 'dqgghadjefmukarp', '2026-03-10 03:43:36'),
+('smtp_port', '587', '2026-03-10 01:13:25'),
+('smtp_user', 'johnreyboaquina@gmail.com', '2026-03-10 03:43:36');
 
 --
 -- Indexes for dumped tables
@@ -509,12 +628,31 @@ ALTER TABLE `email_queue`
   ADD KEY `idx_priority` (`priority`);
 
 --
+-- Indexes for table `inventory`
+--
+ALTER TABLE `inventory`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `sales`
+--
+ALTER TABLE `sales`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `product_id` (`product_id`);
+
+--
 -- Indexes for table `services`
 --
 ALTER TABLE `services`
   ADD PRIMARY KEY (`service_id`),
   ADD KEY `idx_category` (`category`),
   ADD KEY `idx_active` (`is_active`);
+
+--
+-- Indexes for table `settings`
+--
+ALTER TABLE `settings`
+  ADD PRIMARY KEY (`setting_key`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -530,25 +668,37 @@ ALTER TABLE `admins`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `booking_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `booking_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
 -- AUTO_INCREMENT for table `email_log`
 --
 ALTER TABLE `email_log`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=227;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=248;
 
 --
 -- AUTO_INCREMENT for table `email_queue`
 --
 ALTER TABLE `email_queue`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=74;
+
+--
+-- AUTO_INCREMENT for table `inventory`
+--
+ALTER TABLE `inventory`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `sales`
+--
+ALTER TABLE `sales`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `services`
 --
 ALTER TABLE `services`
-  MODIFY `service_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `service_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- Constraints for dumped tables
@@ -559,6 +709,12 @@ ALTER TABLE `services`
 --
 ALTER TABLE `bookings`
   ADD CONSTRAINT `bookings_ibfk_1` FOREIGN KEY (`service_id`) REFERENCES `services` (`service_id`);
+
+--
+-- Constraints for table `sales`
+--
+ALTER TABLE `sales`
+  ADD CONSTRAINT `sales_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `inventory` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

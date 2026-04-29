@@ -82,18 +82,7 @@ $service_stats = $conn->query("SELECT s.name, COUNT(b.booking_id) as bookings, S
 </head>
 <body>
     <div class="admin-layout">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <h2>🏛 Salon Admin</h2>
-            <ul>
-                <li><a href="dashboard.php">📊 Dashboard</a></li>
-                <li><a href="bookings.php">📅 Bookings</a></li>
-                <li><a href="services.php">✂️ Services</a></li>
-                <li><a href="admins.php">👥 Staff Members</a></li>
-                <li><a href="reports.php" class="active">📈 Reports</a></li>
-                <li><a href="logout.php">🚪 Logout</a></li>
-            </ul>
-        </div>
+        <?php include 'sidebar.php'; ?>
         
         <!-- Main Content -->
         <div class="main-content">

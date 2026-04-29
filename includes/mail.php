@@ -1,23 +1,31 @@
 <?php
 // Email System with PHPMailer + Fallback to PHP mail()
+if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
+    require_once __DIR__ . '/../vendor/autoload.php';
+}
 
 function sendEmailViaMailer($to, $subject, $body) {
     try {
         // Try PHPMailer first if available
-        if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
-            require __DIR__ . '/../vendor/autoload.php';
-            
+        if (class_exists('PHPMailer\PHPMailer\PHPMailer')) {
             $mail = new PHPMailer\PHPMailer\PHPMailer();
             $mail->isSMTP();
             $mail->Host = SMTP_HOST;
             $mail->SMTPAuth = true;
             $mail->Username = SMTP_USER;
             $mail->Password = SMTP_PASS;
-            $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
-            $mail->Port = SMTP_PORT;
-            $mail->Timeout = 10;
             
-            // Disable SSL verification for development
+            // Gmail optimization
+            if (SMTP_HOST === 'smtp.gmail.com') {
+                $mail->SMTPSecure = (SMTP_PORT == 465) ? PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS : PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+            } else {
+                $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+            }
+            
+            $mail->Port = SMTP_PORT;
+            $mail->Timeout = 5; // Reduced timeout for real-time responsiveness
+            
+            // Disable SSL verification for development/misconfigured servers
             $mail->SMTPOptions = array(
                 'ssl' => array(
                     'verify_peer' => false,
@@ -36,7 +44,6 @@ function sendEmailViaMailer($to, $subject, $body) {
             // If SMTP_PASS is empty but OAuth credentials exist, attempt XOAUTH2
             if (empty(SMTP_PASS) && defined('GOOGLE_CLIENT_ID') && GOOGLE_CLIENT_ID && defined('GOOGLE_CLIENT_SECRET') && GOOGLE_CLIENT_SECRET && defined('GOOGLE_REFRESH_TOKEN') && GOOGLE_REFRESH_TOKEN) {
                 try {
-                    // Use OAuth2 with League provider
                     $provider = new League\OAuth2\Client\Provider\Google([
                         'clientId' => GOOGLE_CLIENT_ID,
                         'clientSecret' => GOOGLE_CLIENT_SECRET,
@@ -66,16 +73,16 @@ function sendEmailViaMailer($to, $subject, $body) {
                 logEmail($to, $subject, 'sent', 'PHPMailer-Gmail');
                 return true;
             } else {
-                error_log('PHPMailer failed: ' . $mail->ErrorInfo);
-                // Try fallback
+                error_log('PHPMailer failed for ' . $to . ': ' . $mail->ErrorInfo);
+                // Try fallback only if not a configuration error
                 return sendEmailViaPhp($to, $subject, $body);
             }
         } else {
-            // PHPMailer not available, use fallback
+            error_log('PHPMailer class not found, using PHP mail() fallback');
             return sendEmailViaPhp($to, $subject, $body);
         }
     } catch (Exception $e) {
-        error_log('PHPMailer Exception: ' . $e->getMessage());
+        error_log('PHPMailer Exception for ' . $to . ': ' . $e->getMessage());
         return sendEmailViaPhp($to, $subject, $body);
     }
 }
@@ -92,58 +99,41 @@ function sendEmailViaPhp($to, $subject, $body) {
     $headers .= "Reply-To: " . FROM_EMAIL . "\r\n";
     
     $result = @mail($to, $subject, $body, $headers);
-    
-    if ($result) {
-        logEmail($to, $subject, 'sent', 'PHP-mail()');
-    } else {
-        logEmail($to, $subject, 'failed', 'PHP-mail()-returned-false');
-    }
-    
+    logEmail($to, $subject, $result ? 'sent' : 'failed', 'PHP-mail()');
     return $result;
 }
 
 // Log email activity
 function logEmail($to, $subject, $status, $method) {
     global $conn;
-    
     if (!$conn) return false;
-    
     $to = $conn->real_escape_string(substr(trim($to), 0, 100));
     $subject = $conn->real_escape_string(substr(trim($subject), 0, 255));
     $method = $conn->real_escape_string(substr(trim($method), 0, 100));
-    
     $sql = "INSERT INTO email_log (to_email, subject, status, method, timestamp) 
             VALUES ('$to', '$subject', '$status', '$method', NOW())";
-    
     return $conn->query($sql);
 }
 
 // Queue email for sending with retry logic
 function queueEmail($to, $subject, $body, $priority = 'normal') {
     global $conn;
+    if (!$conn) return sendEmailViaMailer($to, $subject, $body);
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL)) return false;
     
-    if (!$conn) {
-        // Fallback if no database connection
-        return sendEmailViaMailer($to, $subject, $body);
-    }
-    
-    if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
-        return false;
-    }
-    
-    $to = $conn->real_escape_string(substr(trim($to), 0, 100));
-    $subject = $conn->real_escape_string(substr(trim($subject), 0, 255));
-    $body = $conn->real_escape_string($body);
-    $priority = $conn->real_escape_string($priority);
+    $to_db = $conn->real_escape_string(substr(trim($to), 0, 100));
+    $subject_db = $conn->real_escape_string(substr(trim($subject), 0, 255));
+    $body_db = $conn->real_escape_string($body);
+    $priority_db = $conn->real_escape_string($priority);
     
     $sql = "INSERT INTO email_queue (to_email, subject, body, priority, status, created_at, attempts) 
-            VALUES ('$to', '$subject', '$body', '$priority', 'pending', NOW(), 0)";
+            VALUES ('$to_db', '$subject_db', '$body_db', '$priority_db', 'pending', NOW(), 0)";
     
     if ($conn->query($sql)) {
         $queue_id = $conn->insert_id;
+        // Real-time attempt: try sending immediately
         return sendQueuedEmail($queue_id, $to, $subject, $body);
     }
-    
     return false;
 }
 

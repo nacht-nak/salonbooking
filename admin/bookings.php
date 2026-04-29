@@ -11,8 +11,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action'])) {
     if ($_POST['action'] == 'update_status') {
         $booking_id = sanitizeInput($_POST['booking_id']);
         $status = sanitizeInput($_POST['status']);
+        $notes = sanitizeInput($_POST['notes'] ?? '');
         
-        if (updateBookingStatus($booking_id, $status)) {
+        if (updateBookingStatus($booking_id, $status, $notes)) {
             $message = 'Booking status updated successfully!';
             $message_type = 'success';
         } else {
@@ -22,36 +23,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action'])) {
     }
 
     // Handle delete
-   // Handle delete
-if ($_POST['action'] == 'delete_booking') {
-    $booking_id = sanitizeInput($_POST['booking_id']);
+    if ($_POST['action'] == 'delete_booking') {
+        $booking_id = sanitizeInput($_POST['booking_id']);
 
-    try {
-        $pdo->beginTransaction();
-
-        // Delete related records first (if you have foreign key references)
-        // Uncomment the lines below if you have related tables:
-        // $stmt = $pdo->prepare("DELETE FROM booking_services WHERE booking_id = ?");
-        // $stmt->execute([$booking_id]);
-
-        // $stmt = $pdo->prepare("DELETE FROM payments WHERE booking_id = ?");
-        // $stmt->execute([$booking_id]);
-
-        // Delete the main booking record
-        $stmt = $pdo->prepare("DELETE FROM bookings WHERE booking_id = ?");
-        $stmt->execute([$booking_id]);
-
-        $pdo->commit();
-
-        $message = 'Booking deleted successfully!';
-        $message_type = 'success';
-
-    } catch (PDOException $e) {
-        $pdo->rollBack();
-        $message = 'Error deleting booking: ' . $e->getMessage();
-        $message_type = 'error';
+        if (deleteBooking($booking_id)) {
+            $message = 'Booking deleted successfully!';
+            $message_type = 'success';
+        } else {
+            $message = 'Error deleting booking: ' . $conn->error;
+            $message_type = 'error';
+        }
     }
-}
 }
 
 // Get filters from query parameters
@@ -74,18 +56,7 @@ $bookings = getAllBookings($filters);
 </head>
 <body>
     <div class="admin-layout">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <h2>🏛 Salon Admin</h2>
-            <ul>
-                <li><a href="dashboard.php">📊 Dashboard</a></li>
-                <li><a href="bookings.php" class="active">📅 Bookings</a></li>
-                <li><a href="services.php">✂️ Services</a></li>
-                <li><a href="admins.php">👥 Staff Members</a></li>
-                <li><a href="reports.php">📈 Reports</a></li>
-                <li><a href="logout.php">🚪 Logout</a></li>
-            </ul>
-        </div>
+        <?php include 'sidebar.php'; ?>
         
         <!-- Main Content -->
         <div class="main-content">
@@ -137,7 +108,8 @@ $bookings = getAllBookings($filters);
                                 <th>Email</th>
                                 <th>Service</th>
                                 <th>Date & Time</th>
-                                <th>Price</th>
+                                 <th>Price</th>
+                                <th>Notes</th>
                                 <th>Status</th>
                                 <th>Actions</th>
                             </tr>
@@ -151,7 +123,16 @@ $bookings = getAllBookings($filters);
                                         <td><?php echo htmlspecialchars($booking['client_email']); ?></td>
                                         <td><?php echo htmlspecialchars($booking['service_name']); ?></td>
                                         <td><?php echo date('M d, Y H:i', strtotime($booking['booking_date'])); ?></td>
-                                        <td>$<?php echo number_format($booking['price'], 2); ?></td>
+                                        <td>₱<?php echo number_format($booking['price'], 2); ?></td>
+                                        <td>
+                                            <?php if (!empty($booking['notes'])): ?>
+                                                <div class="note-tooltip" title="<?php echo htmlspecialchars($booking['notes']); ?>">
+                                                    <?php echo htmlspecialchars(mb_strimwidth($booking['notes'], 0, 20, '...')); ?>
+                                                </div>
+                                            <?php else: ?>
+                                                <span style="color: #ccc; font-style: italic; font-size: 11px;">None</span>
+                                            <?php endif; ?>
+                                        </td>
                                         <td>
                                             <form method="POST" style="display: inline;">
                                                 <input type="hidden" name="action" value="update_status">
@@ -170,7 +151,7 @@ $bookings = getAllBookings($filters);
                                             <form method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete booking #<?php echo $booking['booking_id']; ?>? This cannot be undone.');">
                                                 <input type="hidden" name="action" value="delete_booking">
                                                 <input type="hidden" name="booking_id" value="<?php echo $booking['booking_id']; ?>">
-                                                <button type="submit" class="action-btn btn-delete" style="background-color: #e74c3c; color: white; border: none; cursor: pointer; padding: 5px 10px; border-radius: 4px;">Delete</button>
+                                                <button type="submit" class="action-btn btn-delete">Delete</button>
                                             </form>
                                         </td>
                                     </tr>

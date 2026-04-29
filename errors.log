@@ -111,3 +111,117 @@ Stack trace:
   thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
 [23-Feb-2026 01:33:43 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
 [23-Feb-2026 01:33:44 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:25 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:25 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:30 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:30 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:32 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:32 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:33 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:33 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:35 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:35 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:36 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:36 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:38 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:38 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:40 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:40 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:41 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:41 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:43 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:43 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:45 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:45 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:48 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:48 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:50 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:50 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:51 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:51 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:53 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:53 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:55 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:13:55 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:14:08 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:14:08 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:14:09 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:14:09 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:14:10 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:14:10 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:14:10 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:14:10 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:14:40 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:14:40 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 422
+[10-Mar-2026 02:19:11 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 02:19:11 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 02:24:25 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 02:24:25 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 02:30:54 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 02:30:54 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:11:30 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:11:30 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function beginTransaction() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:30
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:11:43 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:11:43 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function beginTransaction() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:30
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:12:33 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:12:33 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function beginTransaction() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:30
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:12:44 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:12:44 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function beginTransaction() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:30
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:13:45 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:13:45 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function beginTransaction() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:30
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:14:41 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:14:41 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function beginTransaction() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:30
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:16:55 Europe/Berlin] PHP Warning:  Undefined variable $pdo in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:16:55 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function beginTransaction() on null in C:\xampp\htdocs\salon_booking\admin\bookings.php:30
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\salon_booking\admin\bookings.php on line 30
+[10-Mar-2026 03:25:39 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:25:39 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:49:39 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:49:39 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:50:09 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:50:09 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:50:19 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:50:19 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:51:03 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:51:03 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:51:08 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 03:51:08 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:01:11 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:01:11 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:01:13 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:01:13 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:58:12 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:58:12 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:58:51 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:58:51 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:58:54 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:58:54 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:59:01 Europe/Berlin] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[10-Mar-2026 05:59:01 Europe/Berlin] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[12-Apr-2026 16:12:59 Asia/Manila] PHP Warning:  Undefined variable $cats in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[12-Apr-2026 16:12:59 Asia/Manila] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\salon_booking\admin\services.php on line 411
+[12-Apr-2026 16:17:46 Asia/Manila] PHP Parse error:  syntax error, unexpected string content "", expecting "-" or identifier or variable or number in C:\xampp\htdocs\salon_booking\includes\functions.php on line 429
+[12-Apr-2026 16:17:50 Asia/Manila] PHP Parse error:  syntax error, unexpected string content "", expecting "-" or identifier or variable or number in C:\xampp\htdocs\salon_booking\includes\functions.php on line 429
+[12-Apr-2026 16:17:51 Asia/Manila] PHP Parse error:  syntax error, unexpected string content "", expecting "-" or identifier or variable or number in C:\xampp\htdocs\salon_booking\includes\functions.php on line 429
+[12-Apr-2026 16:17:51 Asia/Manila] PHP Parse error:  syntax error, unexpected string content "", expecting "-" or identifier or variable or number in C:\xampp\htdocs\salon_booking\includes\functions.php on line 429
+[12-Apr-2026 16:17:53 Asia/Manila] PHP Parse error:  syntax error, unexpected string content "", expecting "-" or identifier or variable or number in C:\xampp\htdocs\salon_booking\includes\functions.php on line 429

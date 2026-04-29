@@ -7,28 +7,41 @@ require_once 'includes/functions.php';
 $booking_result = null;
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action']) && $_POST['action'] == 'book') {
     $booking_data = array(
-        'name'         => $_POST['name']         ?? '',
-        'email'        => $_POST['email']        ?? '',
-        'phone'        => $_POST['phone']        ?? '',
-        'service_id'   => $_POST['service_id']   ?? '',
+        'name' => $_POST['name'] ?? '',
+        'email' => $_POST['email'] ?? '',
+        'phone' => $_POST['phone'] ?? '',
+        'service_id' => $_POST['service_id'] ?? '',
         'booking_date' => $_POST['booking_date'] ?? '',
-        'booking_time' => $_POST['booking_time'] ?? ''
+        'booking_time' => $_POST['booking_time'] ?? '',
+        'notes' => $_POST['notes'] ?? '',
+        'reference_image' => $_FILES['reference_image'] ?? null
     );
     $booking_result = createBooking($booking_data);
 }
 
 $services = getAllServices();
+$products = getAllProducts();
+
+// Handle status check
+$search_result = null;
+$search_attempted = false;
+if (isset($_GET['booking_id']) && $_GET['booking_id'] !== '') {
+    $search_attempted = true;
+    $search_id = sanitizeInput($_GET['booking_id']);
+    $search_result = getBookingById($search_id);
+}
 
 // ── Category icon helper (same as admin/services.php) ──────────────────────
-function getCategoryIcon($category) {
+function getCategoryIcon($category)
+{
     $icons = [
-        'hair'    => ['emoji' => '✂️',  'color' => '#e91e8c', 'bg' => '#fce4f3', 'label' => 'Hair'],
-        'nails'   => ['emoji' => '💅',  'color' => '#9c27b0', 'bg' => '#f3e5f5', 'label' => 'Nails'],
-        'facial'  => ['emoji' => '🧖',  'color' => '#ff9800', 'bg' => '#fff3e0', 'label' => 'Facial'],
-        'massage' => ['emoji' => '💆',  'color' => '#4caf50', 'bg' => '#e8f5e9', 'label' => 'Massage'],
-        'makeup'  => ['emoji' => '💄',  'color' => '#f44336', 'bg' => '#ffebee', 'label' => 'Makeup'],
-        'waxing'  => ['emoji' => '🕯️', 'color' => '#ff5722', 'bg' => '#fbe9e7', 'label' => 'Waxing'],
-        'spa'     => ['emoji' => '🛁',  'color' => '#00bcd4', 'bg' => '#e0f7fa', 'label' => 'Spa'],
+        'hair' => ['emoji' => '✂️', 'color' => '#e91e8c', 'bg' => '#fce4f3', 'label' => 'Hair'],
+        'nails' => ['emoji' => '💅', 'color' => '#9c27b0', 'bg' => '#f3e5f5', 'label' => 'Nails'],
+        'facial' => ['emoji' => '🧖', 'color' => '#ff9800', 'bg' => '#fff3e0', 'label' => 'Facial'],
+        'massage' => ['emoji' => '💆', 'color' => '#4caf50', 'bg' => '#e8f5e9', 'label' => 'Massage'],
+        'makeup' => ['emoji' => '💄', 'color' => '#f44336', 'bg' => '#ffebee', 'label' => 'Makeup'],
+        'waxing' => ['emoji' => '🕯️', 'color' => '#ff5722', 'bg' => '#fbe9e7', 'label' => 'Waxing'],
+        'spa' => ['emoji' => '🛁', 'color' => '#00bcd4', 'bg' => '#e0f7fa', 'label' => 'Spa'],
     ];
     $key = strtolower(trim($category));
     return $icons[$key] ?? ['emoji' => '🌸', 'color' => '#607d8b', 'bg' => '#eceff1', 'label' => ucfirst($category) ?: 'General'];
@@ -36,989 +49,729 @@ function getCategoryIcon($category) {
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ABING'S E-BOOKING SALON</title>
+    <title>Abing's Salon - Premium Hair & Beauty</title>
     <link rel="icon" type="image/png" href="images/logo1.png">
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@600;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet + Fruitables Custom -->
+    <link href="css/fruitables.css" rel="stylesheet">
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --gold: #C9A84C;
-            --gold-light: #e8cc80;
-            --cream: #FAF7F2;
-            --ink: #1A1612;
-            --warm-gray: #6B6459;
-            --blush: #E8D5C4;
-            --dark-card: #231F1A;
-            --border: rgba(201, 168, 76, 0.25);
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--cream);
-            color: var(--ink);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* ── HEADER ── */
-        .site-header {
-            position: relative;
-            background: var(--ink);
-            overflow: hidden;
-            padding: 70px 20px 60px;
-            text-align: center;
-        }
-
-        .site-header::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(ellipse 60% 80% at 20% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
-                radial-gradient(ellipse 50% 70% at 80% 40%, rgba(201,168,76,0.08) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .site-header::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            bottom: 0;
-            transform: translateX(-50%);
-            width: 1px;
-            height: 40px;
-            background: linear-gradient(to bottom, var(--gold), transparent);
-        }
-
-        .header-eyebrow {
-            font-size: 11px;
-            letter-spacing: 0.4em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 18px;
-            opacity: 0;
-            animation: fadeUp 0.8s ease forwards 0.1s;
-        }
-
-        .header-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.2rem, 6vw, 4rem);
-            color: #fff;
-            font-weight: 700;
-            line-height: 1.1;
-            opacity: 0;
-            animation: fadeUp 0.8s ease forwards 0.25s;
-        }
-
-        .header-title span {
-            display: block;
-            font-style: italic;
-            font-weight: 400;
-            color: var(--gold-light);
-            font-size: 0.65em;
-            margin-top: 6px;
-        }
-
-        .header-ornament {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            margin-top: 28px;
-            opacity: 0;
-            animation: fadeUp 0.8s ease forwards 0.4s;
-        }
-
-        .header-ornament::before,
-        .header-ornament::after {
-            content: '';
-            height: 1px;
-            width: 80px;
-            background: linear-gradient(to right, transparent, var(--gold));
-        }
-        .header-ornament::after { background: linear-gradient(to left, transparent, var(--gold)); }
-
-        .ornament-diamond {
-            width: 8px; height: 8px;
-            background: var(--gold);
-            transform: rotate(45deg);
-        }
-
-        /* ── NAV ── */
-        .site-nav {
-            background: #fff;
-            border-bottom: 1px solid rgba(0,0,0,0.06);
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
-        }
-
-        .site-nav a {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 16px 32px;
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--warm-gray);
-            text-decoration: none;
-            border-bottom: 2px solid transparent;
-            transition: all 0.3s;
-        }
-
-        .site-nav a:hover {
-            color: var(--ink);
-            border-bottom-color: var(--gold);
-        }
-
-        /* ── HERO STRIP ── */
-        .hero-strip {
-            background: var(--blush);
-            padding: 48px 20px;
-            text-align: center;
-        }
-
-        .hero-strip h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.5rem, 3vw, 2rem);
-            font-weight: 400;
-            font-style: italic;
-            color: var(--ink);
-            margin-bottom: 12px;
-        }
-
-        .hero-strip p {
-            font-size: 15px;
-            color: var(--warm-gray);
-            max-width: 520px;
-            margin: 0 auto;
-            line-height: 1.7;
-        }
-
-        /* ── MAIN LAYOUT ── */
-        .main-wrapper {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 60px 24px;
-            display: grid;
-            grid-template-columns: 1fr 1.1fr;
-            gap: 32px;
-            align-items: start;
-        }
-
-        /* ── PANEL ── */
-        .panel {
-            background: #fff;
-            border-radius: 4px;
-            border: 1px solid rgba(0,0,0,0.07);
-            overflow: hidden;
-        }
-
-        .panel-header {
-            background: var(--ink);
-            padding: 22px 28px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .panel-header h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
-            font-weight: 400;
-            color: #fff;
-            letter-spacing: 0.02em;
-        }
-
-        .panel-header-dot {
-            width: 6px; height: 6px;
-            background: var(--gold);
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .panel-body { padding: 24px; }
-
-        /* ── SERVICE CARDS ── */
-        .service-list { display: flex; flex-direction: column; gap: 12px; }
-
-        .service-item {
-            padding: 0;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            align-items: stretch;
-            gap: 0;
-            background: #fff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Gold left accent bar */
-        .service-item::before {
-            content: '';
-            position: absolute;
-            left: 0; top: 0; bottom: 0;
-            width: 3px;
-            background: var(--gold);
-            transform: scaleY(0);
-            transform-origin: bottom;
-            transition: transform 0.25s ease;
-            z-index: 1;
-        }
-
-        .service-item:hover,
-        .service-item.selected {
-            border-color: var(--gold);
-            box-shadow: 0 4px 16px rgba(201,168,76,0.14);
-        }
-
-        .service-item:hover::before,
-        .service-item.selected::before { transform: scaleY(1); }
-
-        .service-item.selected { background: #FBF6E8; }
-
-        /* ── Service Thumbnail ── */
-        .service-thumb-wrap {
-            width: 90px;
-            min-width: 90px;
-            position: relative;
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-
-        .service-thumb-wrap img.svc-photo {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.35s ease;
-        }
-
-        .service-item:hover .svc-photo { transform: scale(1.06); }
-
-        /* Emoji fallback thumbnail */
-        .service-thumb-emoji {
-            width: 100%;
-            height: 100%;
-            min-height: 90px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-        }
-
-        /* ── Service Info ── */
-        .service-content {
-            flex: 1;
-            padding: 14px 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .service-name {
-            font-weight: 500;
-            font-size: 15px;
-            color: var(--ink);
-        }
-
-        .service-meta {
-            font-size: 12px;
-            color: var(--warm-gray);
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .service-cat-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 11px;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-weight: 500;
-        }
-
-        /* ── Service Right: price + check ── */
-        .service-right {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 10px;
-            padding: 14px 16px 14px 8px;
-            flex-shrink: 0;
-        }
-
-        .service-price {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--gold);
-            white-space: nowrap;
-        }
-
-        .service-check {
-            width: 22px; height: 22px;
-            border: 1.5px solid var(--border);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.2s;
-            flex-shrink: 0;
-        }
-
-        .service-item.selected .service-check {
-            background: var(--gold);
-            border-color: var(--gold);
-        }
-
-        .service-item.selected .service-check::after {
-            content: '✓';
-            color: #fff;
-            font-size: 11px;
-        }
-
-        /* ── BOOKING FORM ── */
-        .form-label {
-            display: block;
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--warm-gray);
-            margin-bottom: 8px;
-        }
-
-        .form-row { margin-bottom: 20px; }
-
-        .form-input {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid rgba(0,0,0,0.12);
-            border-radius: 3px;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 14px;
-            color: var(--ink);
-            background: #fff;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            outline: none;
-            appearance: none;
-        }
-
-        .form-input:focus {
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
-        }
-
-        .form-input::placeholder { color: #bbb; }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        /* Time Slots */
-        .slots-label {
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--warm-gray);
-            margin-bottom: 12px;
-            display: block;
-        }
-
-        .time-slots {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-        }
-
-        .time-slot {
-            padding: 10px 6px;
-            text-align: center;
-            border: 1px solid rgba(0,0,0,0.1);
-            border-radius: 3px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--warm-gray);
-            transition: all 0.2s;
-            background: #fff;
-        }
-
-        .time-slot:hover { border-color: var(--gold); color: var(--gold); }
-        .time-slot.selected { background: var(--gold); border-color: var(--gold); color: #fff; }
-        .time-slot.disabled { opacity: 0.35; cursor: not-allowed; background: #f5f5f5; }
-
-        .slots-empty {
-            font-size: 13px;
-            color: var(--warm-gray);
-            padding: 20px 0;
-            text-align: center;
-            font-style: italic;
-        }
-
-        /* Submit */
-        .btn-book {
-            width: 100%;
-            padding: 16px;
-            background: var(--ink);
-            color: #fff;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            border: 1px solid var(--ink);
-            border-radius: 3px;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin-top: 24px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-book::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: var(--gold);
-            transform: translateX(-100%);
-            transition: transform 0.4s ease;
-        }
-
-        .btn-book:hover:not(:disabled)::before { transform: translateX(0); }
-        .btn-book span { position: relative; z-index: 1; }
-        .btn-book:disabled { opacity: 0.4; cursor: not-allowed; }
-        .btn-book:disabled::before { display: none; }
-
-        .btn-reset {
-            width: 100%;
-            padding: 12px;
-            background: transparent;
-            color: var(--warm-gray);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 12px;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            border: 1px solid rgba(0,0,0,0.1);
-            border-radius: 3px;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: all 0.2s;
-        }
-
-        .btn-reset:hover { border-color: var(--warm-gray); color: var(--ink); }
-
-        /* Alerts */
-        .alert {
-            padding: 16px 20px;
-            border-radius: 3px;
-            margin-bottom: 24px;
-            font-size: 14px;
-            border-left: 3px solid;
-        }
-
-        .alert-success { background: #F0FAF4; border-color: #2E9B5C; color: #1C6B3A; }
-        .alert-error   { background: #FFF0F0; border-color: #D94040; color: #9B2222; }
-
-        /* Confirmation */
-        .booking-confirmed {
-            background: var(--ink);
-            border: 1px solid var(--gold);
-            border-radius: 4px;
-            padding: 36px 28px;
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .booking-confirmed .conf-icon {
-            width: 52px; height: 52px;
-            background: var(--gold);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 22px;
-        }
-
-        .booking-confirmed h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            color: #fff;
-            font-weight: 400;
-            margin-bottom: 10px;
-        }
-
-        .booking-confirmed p { color: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.7; }
-
-        .booking-confirmed .booking-id {
-            display: inline-block;
-            background: rgba(201,168,76,0.15);
-            border: 1px solid var(--border);
-            color: var(--gold-light);
-            font-size: 13px;
-            padding: 6px 16px;
-            border-radius: 20px;
-            margin: 14px 0;
-            letter-spacing: 0.08em;
-        }
-
-        /* Divider */
-        .form-divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 20px 0;
-        }
-
-        .form-divider::before,
-        .form-divider::after { content: ''; flex: 1; height: 1px; background: rgba(0,0,0,0.08); }
-
-        .form-divider span { font-size: 11px; color: var(--warm-gray); letter-spacing: 0.1em; text-transform: uppercase; }
-
-        /* Footer */
-        .site-footer {
-            background: var(--ink);
-            color: rgba(255,255,255,0.5);
-            text-align: center;
-            padding: 32px 20px;
-            font-size: 13px;
-            line-height: 1.9;
-        }
-
-        .site-footer strong { color: rgba(255,255,255,0.8); }
-
-        .footer-ornament {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .footer-ornament::before,
-        .footer-ornament::after { content: ''; width: 60px; height: 1px; }
-        .footer-ornament::before { background: linear-gradient(to right, transparent, var(--gold)); }
-        .footer-ornament::after  { background: linear-gradient(to left,  transparent, var(--gold)); }
-
-        /* Animations */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(18px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ── Image lightbox overlay ── */
+        /* Lightbox Styles */
         .img-lightbox {
-            display: none;
             position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.82);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
             z-index: 9999;
+            display: none;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            cursor: zoom-out;
         }
 
-        .img-lightbox.open { display: flex; }
+        .img-lightbox.open {
+            display: flex;
+        }
 
         .img-lightbox img {
-            max-width: 90vw;
-            max-height: 80vh;
-            object-fit: contain;
-            border-radius: 6px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            max-width: 90%;
+            max-height: 90%;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            border: 3px solid #fff;
+            cursor: default;
         }
 
         .img-lightbox-close {
             position: absolute;
-            top: 20px; right: 28px;
+            top: 20px;
+            right: 30px;
             color: #fff;
-            font-size: 32px;
+            font-size: 40px;
             cursor: pointer;
-            line-height: 1;
-            opacity: 0.7;
-            transition: opacity 0.2s;
+            z-index: 10000;
         }
 
-        .img-lightbox-close:hover { opacity: 1; }
-
-        .svc-photo-btn {
-            position: absolute;
-            bottom: 5px; right: 5px;
-            background: rgba(0,0,0,0.45);
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            font-size: 11px;
-            padding: 3px 7px;
+        .cursor-pointer {
             cursor: pointer;
-            z-index: 2;
-            transition: background 0.2s;
         }
 
-        .svc-photo-btn:hover { background: rgba(201,168,76,0.85); }
-
-        /* Responsive */
-        @media (max-width: 800px) {
-            .main-wrapper { grid-template-columns: 1fr; padding: 30px 16px; }
-            .time-slots { grid-template-columns: repeat(3, 1fr); }
-            .form-grid { grid-template-columns: 1fr; }
-            .service-thumb-wrap { width: 76px; min-width: 76px; }
+        /* Fix for Hero Section and Tabs */
+        .hero-header {
+            min-height: 400px;
+            display: flex;
+            align-items: center;
         }
 
-        @media (max-width: 460px) {
-            .time-slots { grid-template-columns: repeat(2, 1fr); }
-            .site-nav a { padding: 14px 18px; font-size: 12px; }
-            .service-thumb-wrap { width: 64px; min-width: 64px; }
+        .carousel-item img {
+            max-height: 400px;
+            object-fit: cover;
+        }
+
+        .service-item {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-img {
+            height: 250px !important;
+            overflow: hidden !important;
+            border-top-left-radius: .25rem;
+            border-top-right-radius: .25rem;
+        }
+
+        .service-img img {
+            height: 100% !important;
+            width: 100% !important;
+            object-fit: cover !important;
+            transition: 0.5s;
+        }
+
+        .service-item:hover .service-img img {
+            transform: scale(1.1);
+        }
+
+        .product-img {
+            width: 150px !important;
+            height: 150px !important;
+            object-fit: cover !important;
+            border-radius: 50% !important;
+        }
+        .time-slot.disabled {
+            background-color: #f8f9fa !important;
+            color: #ccc !important;
+            cursor: not-allowed !important;
+            border-color: #e9ecef !important;
+            border-style: dashed !important;
         }
     </style>
 </head>
+
 <body>
 
-<!-- HEADER -->
-<header class="site-header">
-    <a href="admin/login.php" style="text-decoration:none;">
-        <div class="header-logo-wrap">
-            <img src="images/logo2.png" alt="Abing's Salon Logo" class="header-logo">
-        </div>
-    </a>
-    <div class="header-ornament">
-        <div class="ornament-diamond"></div>
-    </div>
-</header>
-
-<!-- NAV -->
-<nav class="site-nav">
-    <a href="#booking">✦ Book Now</a>
-    <a href="#services">✦ Services</a>
-</nav>
-
-<!-- HERO STRIP -->
-<div class="hero-strip">
-    <h2>Where Beauty Meets Craft</h2>
-    <p>Experience premium beauty services with our expert professionals. Reserve your appointment in seconds — effortless, elegant, yours.</p>
-</div>
-
-<!-- MAIN -->
-<div class="main-wrapper">
-
-    <!-- ══ SERVICES PANEL ══════════════════════════════════════════════════ -->
-    <div class="panel" id="services">
-        <div class="panel-header">
-            <div class="panel-header-dot"></div>
-            <h2>Our Services</h2>
-        </div>
-        <div class="panel-body">
-            <div class="service-list" id="serviceList">
-
-                <?php if (count($services) > 0): ?>
-                    <?php foreach ($services as $service):
-                        $icon      = getCategoryIcon($service['category'] ?? '');
-                        $has_image = !empty($service['image']) && file_exists('uploads/services/' . $service['image']);
-                        $img_url   = $has_image ? 'uploads/services/' . htmlspecialchars($service['image']) : null;
-                    ?>
-                    <div class="service-item"
-                         data-service-id="<?php echo $service['service_id']; ?>"
-                         data-duration="<?php echo $service['duration']; ?>">
-
-                        <!-- ── Thumbnail ───────────────────────────── -->
-                        <div class="service-thumb-wrap"
-                             style="<?php echo $has_image ? '' : 'background:' . $icon['bg'] . ';'; ?>">
-
-                            <?php if ($has_image): ?>
-                                <img
-                                    class="svc-photo"
-                                    src="<?php echo $img_url; ?>"
-                                    alt="<?php echo htmlspecialchars($service['name']); ?>"
-                                    loading="lazy"
-                                >
-                                <!-- Zoom button -->
-                                <button
-                                    class="svc-photo-btn"
-                                    onclick="openLightbox(event, '<?php echo $img_url; ?>', '<?php echo htmlspecialchars($service['name'], ENT_QUOTES); ?>')"
-                                    title="View photo"
-                                >🔍</button>
-                            <?php else: ?>
-                                <div class="service-thumb-emoji"><?php echo $icon['emoji']; ?></div>
-                            <?php endif; ?>
-                        </div>
-
-                        <!-- ── Info ────────────────────────────────── -->
-                        <div class="service-content">
-                            <div class="service-name"><?php echo htmlspecialchars($service['name']); ?></div>
-                            <div class="service-meta">
-                                <span>⏱ <?php echo $service['duration']; ?> min</span>
-                            </div>
-                            <!-- Category badge -->
-                            <div>
-                                <span class="service-cat-badge"
-                                      style="background:<?php echo $icon['bg']; ?>;color:<?php echo $icon['color']; ?>;">
-                                    <?php echo $icon['emoji']; ?> <?php echo htmlspecialchars($icon['label']); ?>
-                                </span>
-                            </div>
-                            <?php if (!empty($service['description'])): ?>
-                            <div style="font-size:12px;color:var(--warm-gray);line-height:1.5;margin-top:2px;">
-                                <?php echo htmlspecialchars(mb_strimwidth($service['description'], 0, 70, '…')); ?>
-                            </div>
-                            <?php endif; ?>
-                        </div>
-
-                        <!-- ── Price + check ───────────────────────── -->
-                        <div class="service-right">
-                            <div class="service-price">₱<?php echo number_format($service['price'], 2); ?></div>
-                            <div class="service-check"></div>
-                        </div>
-
-                    </div>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <p class="slots-empty">No services listed yet. Contact us for details.</p>
-                <?php endif; ?>
-
-            </div><!-- /service-list -->
+    <!-- Topbar Start -->
+    <div class="container-fluid topbar bg-primary d-none d-lg-block">
+        <div class="d-flex justify-content-between">
+            <div class="top-info ps-2">
+                <small class="me-3"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> <a href="#"
+                        class="text-white"><?php echo SALON_ADDRESS; ?></a></small>
+                <small class="me-3"><i class="fas fa-envelope me-2 text-secondary"></i><a
+                        href="mailto:<?php echo SALON_EMAIL; ?>"
+                        class="text-white"><?php echo SALON_EMAIL; ?></a></small>
+            </div>
+            <div class="top-link pe-2">
+                <a href="#" class="text-white"><small class="text-white mx-2">Privacy Policy</small>/</a>
+                <a href="#" class="text-white"><small class="text-white mx-2">Terms of Use</small>/</a>
+                <a href="#" class="text-white"><small class="text-white ms-2">Sales and Refunds</small></a>
+            </div>
         </div>
     </div>
+    <!-- Topbar End -->
 
-    <!-- ══ BOOKING FORM PANEL ══════════════════════════════════════════════ -->
-    <div class="panel" id="booking">
-        <div class="panel-header">
-            <div class="panel-header-dot"></div>
-            <h2>Reserve Your Appointment</h2>
-        </div>
-        <div class="panel-body">
-
-            <?php if ($booking_result): ?>
-                <?php if ($booking_result['success']): ?>
-                    <div class="alert alert-success">
-                        <strong>✓ Booking Received!</strong><br>
-                        <?php echo htmlspecialchars($booking_result['message']); ?>
-                    </div>
-                    <div class="booking-confirmed">
-                        <div class="conf-icon">✓</div>
-                        <h3>You're All Set</h3>
-                        <div class="booking-id">Booking #<?php echo $booking_result['booking_id']; ?></div>
-                        <p>A confirmation email is on its way.<br>We look forward to seeing you!</p>
-                    </div>
-                <?php else: ?>
-                    <div class="alert alert-error">
-                        <strong>Something went wrong.</strong><br>
-                        <?php echo htmlspecialchars($booking_result['message']); ?>
-                    </div>
-                <?php endif; ?>
-            <?php endif; ?>
-
-            <form method="POST" action="" id="bookingForm">
-                <input type="hidden" name="action" value="book">
-
-                <div class="form-row">
-                    <label class="form-label">Full Name</label>
-                    <input class="form-input" type="text" name="name" id="name" required placeholder="e.g. Maria Santos">
-                </div>
-
-                <div class="form-grid">
-                    <div class="form-row">
-                        <label class="form-label">Email</label>
-                        <input class="form-input" type="email" name="email" id="email" required placeholder="you@email.com">
-                    </div>
-                    <div class="form-row">
-                        <label class="form-label">Phone</label>
-                        <input class="form-input" type="tel" name="phone" id="phone" required placeholder="09XX-XXX-XXXX">
-                    </div>
-                </div>
-
-                <div class="form-divider"><span>Choose Service & Time</span></div>
-
-                <div class="form-row">
-                    <label class="form-label">Service</label>
-                    <select class="form-input" name="service_id" id="service_id" required onchange="handleServiceChange()">
-                        <option value="">— Select a service —</option>
-                        <?php foreach ($services as $service): ?>
-                            <option value="<?php echo $service['service_id']; ?>">
-                                <?php echo htmlspecialchars($service['name']); ?> — ₱<?php echo number_format($service['price'], 2); ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-
-                <div class="form-row">
-                    <label class="form-label">Preferred Date</label>
-                    <input class="form-input" type="date" name="booking_date" id="booking_date" required onchange="handleDateChange()">
-                </div>
-
-                <div class="form-row">
-                    <span class="slots-label">Available Time Slots</span>
-                    <input type="hidden" id="booking_time" name="booking_time" required>
-                    <div class="time-slots" id="timeSlots">
-                        <p class="slots-empty" style="grid-column:1/-1;">Select a service and date first.</p>
-                    </div>
-                </div>
-
-                <button type="submit" class="btn-book" id="submitBtn" disabled>
-                    <span>Confirm Appointment</span>
+    <!-- Navbar start -->
+    <div class="container-fluid fixed-top">
+        <div class="container px-0">
+            <nav class="navbar navbar-light bg-white navbar-expand-xl">
+                <a href="index.php" class="navbar-brand">
+                    <h1 class="display-6">Abing's Salon</h1>
+                </a>
+                <button class="navbar-toggler py-2 px-3" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars text-primary"></span>
                 </button>
-                <button type="reset" class="btn-reset" onclick="resetForm()">Clear</button>
-            </form>
+                <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                    <div class="navbar-nav mx-auto">
+                        <a href="index.php" class="nav-item nav-link active">Home</a>
+                        <a href="#services" class="nav-item nav-link">Services</a>
+                        <a href="#products" class="nav-item nav-link">Products</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Registration</a>
+                            <div class="dropdown-menu m-0 bg-secondary rounded-0">
+                                <a href="#booking" class="dropdown-item">Appointment</a>
+                                <a href="#products" class="dropdown-item">Products</a>
+                                <a href="#" class="dropdown-item">Our Team</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- Hero Start -->
+    <div class="container-fluid py-5 mb-5 hero-header">
+        <div class="container py-5">
+            <div class="row g-7 align-items-center">
+                <div class="col-md-12 col-lg-7">
+                    <h4 class="mb-3 text-secondary">Premium Hair & Beauty</h4>
+                    <h1 class="mb-5 display-3 text-primary"><?php echo SALON_NAME_TOP; ?>
+                        <?php echo SALON_NAME_BOTTOM; ?></h1>
+
+                    <div class="position-relative mx-auto">
+                        <input id="serviceSearch"
+                            class="form-control border-2 border-secondary w-100 py-3 px-4 rounded-pill" type="text"
+                            placeholder="Search for services (e.g. Hair Cut, Style)...">
+                        <button type="button"
+                            class="btn btn-primary border-2 border-secondary py-3 px-4 position-absolute rounded-pill text-white h-100"
+                            style="top: 0; right: 0;">Search Now</button>
+                    </div>
+                </div>
+                <div class="col-md-12 col-lg-5">
+                    <div id="carouselId" class="carousel slide position-relative" data-bs-ride="carousel">
+                        <div class="carousel-inner" role="listbox">
+                            <div class="carousel-item active rounded">
+                                <img src="<?php echo HERO_SLIDE_1; ?>"
+                                    class="img-fluid w-100 h-100 bg-secondary rounded" alt="First slide">
+                                <a href="#" class="btn px-4 py-2 text-white rounded">Elite Styling</a>
+                            </div>
+                            <div class="carousel-item rounded">
+                                <img src="<?php echo HERO_SLIDE_2; ?>" class="img-fluid w-100 h-100 rounded"
+                                    alt="Second slide">
+                                <a href="#" class="btn px-4 py-2 text-white rounded">Advanced Care</a>
+                            </div>
+                            <?php if (defined('HERO_SLIDE_3') && !empty(HERO_SLIDE_3)): ?>
+                                <div class="carousel-item rounded">
+                                    <img src="<?php echo HERO_SLIDE_3; ?>" class="img-fluid w-100 h-100 rounded"
+                                        alt="Third slide">
+                                    <a href="#" class="btn px-4 py-2 text-white rounded">Premium Beauty</a>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselId"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselId"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero End -->
+
+    <!-- Hero End -->
+
+    <div class="container-fluid salon-services py-5" id="services">
+        <div class="container py-5">
+            <div class="tab-class text-center">
+                <div class="row g-4">
+                    <div class="col-lg-4 text-start">
+                        <h1>Our Services</h1>
+                    </div>
+                    <div class="col-lg-8 text-end">
+                        <ul class="nav nav-pills d-inline-flex text-center mb-5">
+                            <li class="nav-item">
+                                <a class="d-flex m-2 py-2 bg-light rounded-pill active" data-bs-toggle="pill"
+                                    href="#tab-all">
+                                    <span class="text-dark" style="width: 130px;">All Services</span>
+                                </a>
+                            </li>
+                            <?php
+                            $categories = array_unique(array_column($services, 'category'));
+                            foreach ($categories as $cat):
+                                $icon = getCategoryIcon($cat);
+                                ?>
+                                <li class="nav-item">
+                                    <a class="d-flex py-2 m-2 bg-light rounded-pill" data-bs-toggle="pill"
+                                        href="#tab-<?php echo strtolower($cat); ?>">
+                                        <span class="text-dark"
+                                            style="width: 130px;"><?php echo htmlspecialchars($icon['label']); ?></span>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tab-content">
+                    <div id="tab-all" class="tab-pane fade show p-0 active">
+                        <div class="row g-4">
+                            <div class="col-lg-12">
+                                <div class="row g-4">
+                                    <?php foreach ($services as $service):
+                                        $has_image = !empty($service['image']) && file_exists('uploads/services/' . $service['image']);
+                                        $img_url = $has_image ? 'uploads/services/' . htmlspecialchars($service['image']) : 'images/logo1.png';
+                                        $icon = getCategoryIcon($service['category'] ?? '');
+                                        ?>
+                                        <div class="col-md-6 col-lg-4 col-xl-3">
+                                            <div class="rounded position-relative service-item"
+                                                data-service-id="<?php echo $service['service_id']; ?>"
+                                                onclick="selectService(this)">
+                                                <div class="service-img">
+                                                    <img src="<?php echo $img_url; ?>" class="img-fluid w-100 rounded-top"
+                                                        alt="">
+                                                    <div class="text-white bg-secondary px-3 py-1 rounded position-absolute service-category"
+                                                        style="top: 10px; left: 10px;">
+                                                        <?php echo htmlspecialchars($icon['label']); ?>
+                                                    </div>
+                                                </div>
+                                                <div class="p-4 border border-secondary border-top-0 rounded-bottom">
+                                                    <h4><?php echo htmlspecialchars($service['name']); ?></h4>
+                                                    <p><?php echo htmlspecialchars(mb_strimwidth($service['description'] ?? '', 0, 60, '...')); ?>
+                                                    </p>
+                                                    <div class="d-flex justify-content-between flex-lg-wrap">
+                                                        <p class="text-dark fs-5 fw-bold mb-0">
+                                                            ₱<?php echo number_format($service['price'], 2); ?></p>
+                                                        <a href="#booking"
+                                                            class="btn border border-secondary rounded-pill px-3 text-primary"
+                                                            onclick="event.stopPropagation(); selectService(this.closest('.service-item')); return false;"><i
+                                                                class="fa fa-plus me-2 text-primary"></i> Register Now</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <?php foreach ($categories as $cat): ?>
+                        <div id="tab-<?php echo strtolower($cat); ?>" class="tab-pane fade show p-0">
+                            <div class="row g-4">
+                                <div class="col-lg-12">
+                                    <div class="row g-4">
+                                        <?php foreach ($services as $service):
+                                            if (strtolower($service['category'] ?? '') !== strtolower($cat))
+                                                continue;
+                                            $has_image = !empty($service['image']) && file_exists('uploads/services/' . $service['image']);
+                                            $img_url = $has_image ? 'uploads/services/' . htmlspecialchars($service['image']) : 'images/logo1.png';
+                                            $icon = getCategoryIcon($service['category'] ?? '');
+                                            ?>
+                                            <div class="col-md-6 col-lg-4 col-xl-3">
+                                                <div class="rounded position-relative service-item"
+                                                    data-service-id="<?php echo $service['service_id']; ?>"
+                                                    onclick="selectService(this)">
+                                                    <div class="service-img">
+                                                        <img src="<?php echo $img_url; ?>" class="img-fluid w-100 rounded-top"
+                                                            alt="">
+                                                        <div class="text-white bg-secondary px-3 py-1 rounded position-absolute service-category"
+                                                            style="top: 10px; left: 10px;">
+                                                            <?php echo htmlspecialchars($icon['label']); ?>
+                                                        </div>
+                                                    </div>
+                                                    <div class="p-4 border border-secondary border-top-0 rounded-bottom">
+                                                        <h4><?php echo htmlspecialchars($service['name']); ?></h4>
+                                                        <p><?php echo htmlspecialchars(mb_strimwidth($service['description'] ?? '', 0, 60, '...')); ?>
+                                                        </p>
+                                                        <div class="d-flex justify-content-between flex-lg-wrap">
+                                                            <p class="text-dark fs-5 fw-bold mb-0">
+                                                                ₱<?php echo number_format($service['price'], 2); ?></p>
+                                                            <a href="#booking"
+                                                                class="btn border border-secondary rounded-pill px-3 text-primary"
+                                                                onclick="event.stopPropagation(); selectService(this.closest('.service-item')); return false;"><i
+                                                                    class="fa fa-plus me-2 text-primary"></i> Register Now</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
         </div>
     </div>
 
-</div><!-- /main-wrapper -->
-
-<!-- ── Image Lightbox ─────────────────────────────────────────────────────── -->
-<div class="img-lightbox" id="lightbox" onclick="closeLightbox(event)">
-    <span class="img-lightbox-close" onclick="closeLightbox()">&times;</span>
-    <img id="lightbox-img" src="" alt="">
-</div>
-
-<!-- FOOTER -->
-<footer class="site-footer">
-    <div class="footer-ornament">
-        <div class="ornament-diamond" style="background:var(--gold);width:6px;height:6px;transform:rotate(45deg);"></div>
+    <!-- Products Start -->
+    <div class="container-fluid py-5" id="products">
+        <div class="container py-5">
+            <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+                <h1 class="display-4">Bestseller Products</h1>
+                <p>Shop our exclusive salon products for your home care routine.</p>
+            </div>
+            <div class="row g-4">
+                <?php foreach ($products as $product):
+                    $prod_img_path = 'uploads/products/' . $product['image'];
+                    $has_prod_img = !empty($product['image']) && file_exists(__DIR__ . '/' . $prod_img_path);
+                    $img_url = $has_prod_img ? htmlspecialchars($prod_img_path) : 'images/logo1.png';
+                    ?>
+                    <div class="col-lg-6 col-xl-4">
+                        <div class="p-4 rounded bg-light">
+                            <div class="row align-items-center">
+                                <div class="col-6">
+                                    <img src="<?php echo $img_url; ?>" class="img-fluid product-img mx-auto d-block" alt="">
+                                </div>
+                                <div class="col-6">
+                                    <a href="#" class="h5"><?php echo htmlspecialchars($product['name']); ?></a>
+                                    <div class="d-flex my-3">
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star text-primary"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
     </div>
-    <strong>Abing's Online E-Booking Salon</strong><br>
-    📍 Brgy. 1 Hinoba-an, Negros Occidental &nbsp;|&nbsp;
-    📞 <?php echo SALON_PHONE; ?> &nbsp;|&nbsp;
-    📧 <?php echo SALON_EMAIL; ?><br>
-    <small style="margin-top:10px;display:block;">&copy; 2026 All rights reserved.</small>
-</footer>
+    <!-- Products End -->
 
-<script>
-    let selectedServiceId = null;
-    let selectedTime      = null;
+    <!-- Booking Start -->
+    <div class="container-fluid py-5" id="booking">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 mb-4">Appointment Registration</h1>
+                    <p class="mb-4">Select your desired service, choose a date that works for you, and pick an available
+                        time slot. Our elite stylists are ready to provide you with a premium beauty experience once
+                        your registration is complete.</p>
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="d-flex p-4 rounded bg-light border-start border-primary border-5">
+                                <i class="fa fa-gem fa-2x text-primary me-4"></i>
+                                <div>
+                                    <h4>Premium Care</h4>
+                                    <p class="mb-0">Only the highest quality products for your hair and skin.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex p-4 rounded bg-light border-start border-primary border-5">
+                                <i class="fa fa-user-tie fa-2x text-primary me-4"></i>
+                                <div>
+                                    <h4>Expert Stylists</h4>
+                                    <p class="mb-0">Our team consists of certified professionals with years of
+                                        experience.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="bg-light p-5 rounded shadow-sm">
+                        <?php if (isset($booking_result['success']) && $booking_result['success']): ?>
+                            <div class="alert alert-success border-0 shadow-sm mb-4">
+                                <i class="fa fa-check-circle me-2"></i> Registration successful! Your reference ID:
+                                <strong><?php echo $booking_result['booking_id']; ?></strong>
+                                <?php if (!empty($booking_result['has_image'])): ?>
+                                    <div class="mt-2 small" style="opacity: 0.9;">
+                                        <i class="fas fa-paperclip me-1"></i> Your design attachment has been accepted and will be reviewed by our stylist.
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                        <?php elseif (isset($booking_result['success']) && !$booking_result['success']): ?>
+                            <div class="alert alert-danger border-0 shadow-sm mb-4">
+                                <i class="fa fa-exclamation-circle me-2"></i>
+                                <?php echo $booking_result['message'] ?? 'Error processing registration'; ?>
+                            </div>
+                        <?php endif; ?>
 
-    document.getElementById('booking_date').min = new Date().toISOString().split('T')[0];
+                        <form action="index.php#booking" method="POST" enctype="multipart/form-data">
+                            <input type="hidden" name="action" value="book">
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6">
+                                    <input type="text" name="name" class="form-control border-0 py-3"
+                                        placeholder="Your Name" required
+                                        value="<?php echo htmlspecialchars($_POST['name'] ?? ''); ?>">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <input type="email" name="email" class="form-control border-0 py-3"
+                                        placeholder="Your Email" required
+                                        value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>">
+                                </div>
+                                <div class="col-12">
+                                    <input type="tel" name="phone" class="form-control border-0 py-3"
+                                        placeholder="Your Phone" required
+                                        value="<?php echo htmlspecialchars($_POST['phone'] ?? ''); ?>">
+                                </div>
+                                <div class="col-12">
+                                    <select name="service_id" id="form_service_id" class="form-select border-0 py-3"
+                                        required onchange="handleServiceChange()">
+                                        <option value="">Select Service</option>
+                                        <?php foreach ($services as $svc): ?>
+                                            <option value="<?php echo $svc['service_id']; ?>" <?php echo (($_POST['service_id'] ?? '') == $svc['service_id']) ? 'selected' : ''; ?>>
+                                                <?php echo htmlspecialchars($svc['name']); ?> -
+                                                ₱<?php echo number_format($svc['price'], 2); ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <input type="date" name="booking_date" id="booking_date"
+                                        class="form-control border-0 py-3" required min="<?php echo date('Y-m-d'); ?>"
+                                        onchange="handleDateChange()"
+                                        value="<?php echo htmlspecialchars($_POST['booking_date'] ?? ''); ?>">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-muted small ps-2">Reference Photo (Optional)</label>
+                                    <input type="file" name="reference_image" class="form-control border-0 py-3" accept="image/*">
+                                </div>
+                                <div class="col-12">
+                                    <textarea name="notes" class="form-control border-0 py-3" rows="3" placeholder="Additional Notes or Special Requests (Optional)"><?php echo htmlspecialchars($_POST['notes'] ?? ''); ?></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div id="timeSlots" class="row g-2">
+                                        <div class="col-12 text-center text-muted py-2 border rounded border-dashed">
+                                            Please select a service and date to see available times
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="booking_time" id="booking_time" required
+                                        value="<?php echo htmlspecialchars($_POST['booking_time'] ?? ''); ?>">
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100 py-3 text-white fw-bold" type="submit">Complete
+                                        Registration</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Booking End -->
 
-    // ── Service card click ────────────────────────────────────────────────
-    document.querySelectorAll('.service-item').forEach(item => {
-        item.addEventListener('click', function (e) {
-            // Don't trigger selection when zoom button is clicked
-            if (e.target.classList.contains('svc-photo-btn')) return;
+    <!-- ── Image Lightbox ─────────────────────────────────────────────────────── -->
+    <div class="img-lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <span class="img-lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" src="" alt="">
+    </div>
 
-            document.querySelectorAll('.service-item').forEach(el => el.classList.remove('selected'));
-            this.classList.add('selected');
-            selectedServiceId = this.dataset.serviceId;
-            document.getElementById('service_id').value = selectedServiceId;
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white-50 footer pt-5 mt-5">
+        <div class="container py-5">
+            <div class="pb-4 mb-4" style="border-bottom: 1px solid rgba(226, 175, 24, 0.5) ;">
+                <div class="row g-4">
+                    <div class="col-lg-3">
+                        <div class="mb-0">
+                            <h1 class="text-primary mb-0">Abing's Salon</h1>
+                            <p class="text-secondary mb-0">Hair & Beauty</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-item">
+                        <h4 class="text-light mb-3">Why People Like us!</h4>
+                        <p class="mb-4">typesetting, remaining essentially unchanged. It was popularised in the 1960s
+                            with the lertset sheetscontaining Lorem Ipsum passages.</p>
+                        <span class="btn border-secondary py-2 px-4 rounded-pill text-primary">Read More</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="d-flex flex-column text-start footer-item">
+                        <h4 class="text-light mb-3">Shop Info</h4>
+                        <span class="btn-link text-white-50">About Us</span>
+                        <span class="btn-link text-white-50">Contact Us</span>
+                        <span class="btn-link text-white-50">Privacy Policy</span>
+                        <span class="btn-link text-white-50">Terms & Condition</span>
+                        <span class="btn-link text-white-50">Return Policy</span>
+                        <span class="btn-link text-white-50">FAQs & Help</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="d-flex flex-column text-start footer-item">
+                        <h4 class="text-light mb-3">Account</h4>
+                        <span class="btn-link text-white-50">My Account</span>
+                        <span class="btn-link text-white-50">Shop details</span>
+                        <span class="btn-link text-white-50">Shopping Cart</span>
+                        <span class="btn-link text-white-50">Wishlist</span>
+                        <span class="btn-link text-white-50">Order History</span>
+                        <span class="btn-link text-white-50">International Orders</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-item">
+                        <h4 class="text-light mb-3">Contact</h4>
+                        <p>Address: <?php echo SALON_ADDRESS; ?></p>
+                        <p>Email: <?php echo SALON_EMAIL; ?></p>
+                        <p>Phone: <?php echo SALON_PHONE; ?></p>
+                        <p>Payment Accepted</p>
+                        <img src="images/payment.png" class="img-fluid" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Copyright Start -->
+    <div class="container-fluid copyright bg-dark py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <span class="text-light"><i class="fas fa-copyright text-light me-2"></i><?php echo SALON_NAME; ?>,
+                        All right reserved.</span>
+                </div>
+                <div class="col-md-6 my-auto text-center text-md-end text-white">
+                    Designed By: BSIT 4 years
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Copyright End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-primary border-3 border-primary rounded-circle back-to-top"><i
+            class="fa fa-arrow-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script>
+        let selectedServiceId = "<?php echo $_POST['service_id'] ?? ''; ?>";
+        let selectedTime = null;
+
+        function selectService(element) {
+            document.querySelectorAll('.service-item').forEach(el => el.classList.remove('border-primary', 'shadow'));
+            element.classList.add('border-primary', 'shadow');
+            selectedServiceId = element.dataset.serviceId;
+
+            const serviceSelect = document.getElementById('form_service_id');
+            if (serviceSelect) {
+                serviceSelect.value = selectedServiceId;
+            }
+
+            // Scroll to booking section
+            const bookingSection = document.getElementById('booking');
+            if (bookingSection) {
+                bookingSection.scrollIntoView({ behavior: 'smooth' });
+            }
+
             loadTimeSlots();
-        });
-    });
-
-    function handleServiceChange() {
-        selectedServiceId = document.getElementById('service_id').value;
-        document.querySelectorAll('.service-item').forEach(el => {
-            el.classList.remove('selected');
-            if (el.dataset.serviceId === selectedServiceId) el.classList.add('selected');
-        });
-        loadTimeSlots();
-    }
-
-    function handleDateChange() { loadTimeSlots(); }
-
-    function loadTimeSlots() {
-        const serviceId    = selectedServiceId || document.getElementById('service_id').value;
-        const date         = document.getElementById('booking_date').value;
-        const timeSlotsDiv = document.getElementById('timeSlots');
-        const submitBtn    = document.getElementById('submitBtn');
-
-        if (!serviceId || !date) {
-            timeSlotsDiv.innerHTML = '<p class="slots-empty" style="grid-column:1/-1;">Select a service and date first.</p>';
-            submitBtn.disabled = true;
-            return;
         }
 
-        timeSlotsDiv.innerHTML = '<p class="slots-empty" style="grid-column:1/-1;">Loading available times…</p>';
+        function handleServiceChange() {
+            selectedServiceId = document.getElementById('form_service_id').value;
+            loadTimeSlots();
+        }
 
-        fetch('api/get-slots.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ service_id: serviceId, date: date })
-        })
-        .then(r => r.json())
-        .then(data => {
-            if (data.slots && data.slots.length > 0) {
-                timeSlotsDiv.innerHTML = data.slots.map(slot =>
-                    `<div class="time-slot" onclick="selectTime('${slot}')">${slot}</div>`
-                ).join('');
-            } else {
-                timeSlotsDiv.innerHTML = '<p class="slots-empty" style="grid-column:1/-1;">No slots available for this date.</p>';
-                submitBtn.disabled = true;
+        function handleDateChange() { loadTimeSlots(); }
+
+        function loadTimeSlots() {
+            const serviceId = selectedServiceId || document.getElementById('form_service_id').value;
+            const date = document.getElementById('booking_date').value;
+            const timeSlotsDiv = document.getElementById('timeSlots');
+
+            if (!serviceId || !date) return;
+
+            timeSlotsDiv.innerHTML = '<div class="col-12 text-center text-muted py-3"><i class="fas fa-spinner fa-spin me-2"></i>Loading available times…</div>';
+
+            fetch('api/get-slots.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ service_id: serviceId, date: date })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.slots && data.slots.length > 0) {
+                        timeSlotsDiv.innerHTML = data.slots.map(slot => {
+                            const disabledClass = slot.available ? '' : 'disabled';
+                            const onClick = slot.available ? `onclick="selectTime(this, '${slot.time}')"` : '';
+                            return `<div class="col-4 col-sm-3 mb-2">
+                                <div class="time-slot border rounded p-2 text-center cursor-pointer small fw-bold ${disabledClass}" ${onClick}>${slot.time}</div>
+                             </div>`;
+                        }).join('');
+                    } else {
+                        timeSlotsDiv.innerHTML = '<div class="col-12 text-center text-danger py-2">No slots available for this date.</div>';
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading slots:', err);
+                    timeSlotsDiv.innerHTML = '<div class="col-12 text-center text-danger py-2">Error loading slots. Please try again.</div>';
+                });
+        }
+
+        function selectTime(element, time) {
+            if (element.classList.contains('disabled')) return;
+            selectedTime = time;
+            document.getElementById('booking_time').value = time;
+            document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('bg-primary', 'text-white', 'border-primary'));
+            element.classList.add('bg-primary', 'text-white', 'border-primary');
+        }
+
+        window.onload = function () {
+            if (selectedServiceId || document.getElementById('form_service_id').value) {
+                loadTimeSlots();
             }
-        })
-        .catch(() => {
-            timeSlotsDiv.innerHTML = '<p class="slots-empty" style="grid-column:1/-1;">Error loading slots. Please try again.</p>';
+        };
+
+        // Live Service Search Logic
+        document.getElementById('serviceSearch').addEventListener('input', function () {
+            const query = this.value.toLowerCase().trim();
+            const serviceItems = document.querySelectorAll('.service-item');
+            let hasResults = false;
+
+            serviceItems.forEach(item => {
+                const name = item.querySelector('h4').textContent.toLowerCase();
+                const desc = item.querySelector('p').textContent.toLowerCase();
+                const parentCol = item.closest('.col-md-6');
+
+                if (name.includes(query) || desc.includes(query)) {
+                    parentCol.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    parentCol.style.display = 'none';
+                }
+            });
+
+            // Optional: Show "no results" message if no services match
+            // You could add a hidden div in each tab-pane for this
+            const activeTabPane = document.querySelector('.tab-pane.active .row.g-4');
+            let noResultsMsg = activeTabPane.querySelector('.no-services-found');
+
+            if (!hasResults) {
+                if (!noResultsMsg) {
+                    noResultsMsg = document.createElement('div');
+                    noResultsMsg.className = 'col-12 text-center py-5 no-services-found';
+                    noResultsMsg.innerHTML = '<i class="fas fa-search fa-3x mb-3 text-muted"></i><h3>No services match your search.</h3><p class="text-muted">Try a different keyword or browse by category.</p>';
+                    activeTabPane.appendChild(noResultsMsg);
+                }
+                noResultsMsg.style.display = 'block';
+            } else if (noResultsMsg) {
+                noResultsMsg.style.display = 'none';
+            }
+
+            // Scroll to services section if user starts searching
+            if (query.length > 0) {
+                document.getElementById('services').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         });
-    }
-
-    function selectTime(time) {
-        selectedTime = time;
-        document.getElementById('booking_time').value = time;
-        document.querySelectorAll('.time-slot').forEach(slot => {
-            slot.classList.remove('selected');
-            if (slot.textContent === time) slot.classList.add('selected');
-        });
-        toggleSubmitBtn();
-    }
-
-    ['name', 'email', 'phone'].forEach(id => {
-        document.getElementById(id).addEventListener('input', toggleSubmitBtn);
-    });
-
-    function toggleSubmitBtn() {
-        const name  = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const phone = document.getElementById('phone').value.trim();
-        const date  = document.getElementById('booking_date').value;
-        document.getElementById('submitBtn').disabled =
-            !(name && email && phone && selectedServiceId && date && selectedTime);
-    }
-
-    function resetForm() {
-        selectedServiceId = null;
-        selectedTime      = null;
-        document.querySelectorAll('.service-item').forEach(el => el.classList.remove('selected'));
-        document.getElementById('timeSlots').innerHTML =
-            '<p class="slots-empty" style="grid-column:1/-1;">Select a service and date first.</p>';
-        document.getElementById('submitBtn').disabled = true;
-    }
-
-    // ── Lightbox ──────────────────────────────────────────────────────────
-    function openLightbox(e, src, alt) {
-        e.stopPropagation();   // don't also select the service card
-        document.getElementById('lightbox-img').src = src;
-        document.getElementById('lightbox-img').alt = alt;
-        document.getElementById('lightbox').classList.add('open');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox(e) {
-        // Close if clicking the backdrop or the × button (not the image itself)
-        if (e && e.target === document.getElementById('lightbox-img')) return;
-        document.getElementById('lightbox').classList.remove('open');
-        document.body.style.overflow = '';
-    }
-
-    // Escape key closes lightbox
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') closeLightbox();
-    });
-</script>
+    </script>
 </body>
+
 </html>

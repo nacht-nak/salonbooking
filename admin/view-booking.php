@@ -28,18 +28,7 @@ if (!$booking) {
 </head>
 <body>
     <div class="admin-layout">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <h2>🏛 Salon Admin</h2>
-            <ul>
-                <li><a href="dashboard.php">📊 Dashboard</a></li>
-                <li><a href="bookings.php" class="active">📅 Bookings</a></li>
-                <li><a href="services.php">✂️ Services</a></li>
-                <li><a href="admins.php">👥 Staff Members</a></li>
-                <li><a href="reports.php">📈 Reports</a></li>
-                <li><a href="logout.php">🚪 Logout</a></li>
-            </ul>
-        </div>
+        <?php include 'sidebar.php'; ?>
         
         <!-- Main Content -->
         <div class="main-content">
@@ -63,6 +52,12 @@ if (!$booking) {
                             <p><strong>Name:</strong> <?php echo htmlspecialchars($booking['client_name']); ?></p>
                             <p><strong>Email:</strong> <a href="mailto:<?php echo htmlspecialchars($booking['client_email']); ?>"><?php echo htmlspecialchars($booking['client_email']); ?></a></p>
                             <p><strong>Phone:</strong> <a href="tel:<?php echo htmlspecialchars($booking['client_phone']); ?>"><?php echo htmlspecialchars($booking['client_phone']); ?></a></p>
+                            <?php if (!empty($booking['notes'])): ?>
+                                <p><strong>Notes:</strong></p>
+                                <div style="background: #f8f9fa; padding: 10px; border-radius: 4px; border-left: 4px solid #007bff; font-style: italic;">
+                                    <?php echo nl2br(htmlspecialchars($booking['notes'])); ?>
+                                </div>
+                            <?php endif; ?>
                         </div>
                         
                         <div>
@@ -70,9 +65,22 @@ if (!$booking) {
                             <p><strong>Service:</strong> <?php echo htmlspecialchars($booking['service_name']); ?></p>
                             <p><strong>Duration:</strong> <?php echo $booking['duration']; ?> minutes</p>
                             <p><strong>Date & Time:</strong> <?php echo date('F d, Y - H:i A', strtotime($booking['booking_date'])); ?></p>
-                            <p><strong>Price:</strong> $<?php echo number_format($booking['price'], 2); ?></p>
+                            <p><strong>Price:</strong> ₱<?php echo number_format($booking['price'], 2); ?></p>
                         </div>
                     </div>
+                    
+                    <?php if (!empty($booking['reference_image'])): ?>
+                    <div style="margin-top: 20px;">
+                        <h3>Reference Image</h3>
+                        <div style="max-width: 400px; border: 1px solid #ddd; padding: 10px; border-radius: 8px; background: #fff;">
+                            <img src="../uploads/bookings/<?php echo htmlspecialchars($booking['reference_image']); ?>" 
+                                 alt="Reference" 
+                                 style="width: 100%; border-radius: 4px; cursor: pointer;"
+                                 onclick="window.open(this.src)">
+                            <p style="font-size: 12px; color: #666; margin-top: 5px; text-align: center;">Click to enlarge</p>
+                        </div>
+                    </div>
+                    <?php endif; ?>
                     
                     <div style="margin-top: 20px;">
                         <h3>Booking Status</h3>
@@ -92,7 +100,13 @@ if (!$booking) {
                                 <option value="completed" <?php echo $booking['status'] == 'completed' ? 'selected' : ''; ?>>Completed</option>
                                 <option value="cancelled" <?php echo $booking['status'] == 'cancelled' ? 'selected' : ''; ?>>Cancelled</option>
                             </select>
-                            <button type="submit" class="btn-submit" style="display: inline-block;">Update</button>
+                            
+                            <div style="margin: 15px 0;">
+                                <label for="notes" style="display: block; margin-bottom: 5px; font-weight: 600;">Status Note / Special Instructions:</label>
+                                <textarea name="notes" id="notes" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;"><?php echo htmlspecialchars($booking['notes']); ?></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-submit" style="display: inline-block;">Update Status & Note</button>
                         </form>
                     </div>
                 </div>

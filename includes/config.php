@@ -1,49 +1,17 @@
 <?php
+date_default_timezone_set('Asia/Manila');
+// Security Headers: Disable caching for sensitive data
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
+header("X-Frame-Options: SAMEORIGIN");
+header("X-XSS-Protection: 1; mode=block");
+
 // Database Configuration
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 define('DB_NAME', 'salon_booking');
-
-// Email Configuration
-define('SMTP_HOST', 'smtp.gmail.com');
-define('SMTP_PORT', 587);
-define('SMTP_USER', 'johnreyboaquina@gmail.com');
-
-// Read SMTP password from environment variable for security.
-// Priority: SALON_SMTP_PASS -> SMTP_PASS (legacy)
-// Allow loading from a local .env file (project root) when environment variable is not set
-$env_smtp_pass = getenv('SALON_SMTP_PASS') ?: getenv('SMTP_PASS');
-if (!$env_smtp_pass) {
-    $env_file = __DIR__ . '/../.env';
-    if (file_exists($env_file)) {
-        $lines = file($env_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-        foreach ($lines as $line) {
-            if (strpos(trim($line), '#') === 0) continue;
-            if (strpos($line, '=') !== false) {
-                list($key, $val) = array_map('trim', explode('=', $line, 2));
-                if ($key === 'SALON_SMTP_PASS') {
-                    $env_smtp_pass = $val;
-                    break;
-                }
-            }
-        }
-    }
-}
-define('SMTP_PASS', $env_smtp_pass ?: '');
-
-// Google OAuth2 credentials (optional) - set these as env vars or in .env
-define('GOOGLE_CLIENT_ID', getenv('GOOGLE_CLIENT_ID') ?: '');
-define('GOOGLE_CLIENT_SECRET', getenv('GOOGLE_CLIENT_SECRET') ?: '');
-define('GOOGLE_REFRESH_TOKEN', getenv('GOOGLE_REFRESH_TOKEN') ?: '');
-
-define('FROM_EMAIL', 'johnreyboaquina@gmail.com');
-define('FROM_NAME', 'Salon Booking System');
-
-// Salon Information
-define('SALON_NAME', 'Premium Salon');
-define('SALON_EMAIL', 'infoabing@salon.com');
-define('SALON_PHONE', '+ 63945-479-1000');
 
 // Create Database Connection
 try {
@@ -57,6 +25,65 @@ try {
 } catch (Exception $e) {
     die("Database Connection Error: " . $e->getMessage());
 }
+
+// Load settings from database
+$db_settings = [];
+$result = $conn->query("SELECT setting_key, setting_value FROM settings");
+if ($result) {
+    while ($row = $result->fetch_assoc()) {
+        $db_settings[$row['setting_key']] = $row['setting_value'];
+    }
+}
+
+// Email Configuration
+define('SMTP_HOST', $db_settings['smtp_host'] ?? 'smtp.gmail.com');
+define('SMTP_PORT', $db_settings['smtp_port'] ?? 587);
+define('SMTP_USER', $db_settings['smtp_user'] ?? 'johnreyboaquina@gmail.com');
+
+// Read SMTP password from database or environment variable
+$db_smtp_pass = $db_settings['smtp_pass'] ?? '';
+if (empty($db_smtp_pass)) {
+    // Fallback to env or .env
+    $db_smtp_pass = getenv('SALON_SMTP_PASS') ?: getenv('SMTP_PASS');
+    if (!$db_smtp_pass) {
+        $env_file = __DIR__ . '/../.env';
+        if (file_exists($env_file)) {
+            $lines = file($env_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+            foreach ($lines as $line) {
+                if (strpos(trim($line), '#') === 0) continue;
+                if (strpos($line, '=') !== false) {
+                    list($key, $val) = array_map('trim', explode('=', $line, 2));
+                    if ($key === 'SALON_SMTP_PASS') {
+                        $db_smtp_pass = $val;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+define('SMTP_PASS', $db_smtp_pass ?: '');
+
+// Google OAuth2 credentials (optional)
+define('GOOGLE_CLIENT_ID', $db_settings['google_client_id'] ?? getenv('GOOGLE_CLIENT_ID') ?: '');
+define('GOOGLE_CLIENT_SECRET', $db_settings['google_client_secret'] ?? getenv('GOOGLE_CLIENT_SECRET') ?: '');
+define('GOOGLE_REFRESH_TOKEN', $db_settings['google_refresh_token'] ?? getenv('GOOGLE_REFRESH_TOKEN') ?: '');
+
+define('FROM_EMAIL', $db_settings['from_email'] ?? 'johnreyboaquina@gmail.com');
+define('FROM_NAME', $db_settings['from_name'] ?? 'Salon Booking System');
+
+// Salon Information
+define('SALON_NAME', $db_settings['salon_name'] ?? 'Premium Salon');
+define('SALON_EMAIL', $db_settings['salon_email'] ?? 'infoabing@salon.com');
+define('SALON_PHONE', $db_settings['salon_phone'] ?? '+ 63945-479-1000');
+define('SALON_ADDRESS', $db_settings['salon_address'] ?? '');
+
+// Hero Slider Settings
+define('HERO_SLIDE_1', $db_settings['hero_slide_1'] ?? 'https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1920&auto=format&fit=crop');
+define('HERO_SLIDE_2', $db_settings['hero_slide_2'] ?? 'images/logo12.png');
+define('HERO_SLIDE_3', $db_settings['hero_slide_3'] ?? 'https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=1920&auto=format&fit=crop');
+define('SALON_NAME_TOP', $db_settings['salon_name_top'] ?? "ABBING'S");
+define('SALON_NAME_BOTTOM', $db_settings['salon_name_bottom'] ?? "SALON");
 
 // Session Configuration
 session_start();
