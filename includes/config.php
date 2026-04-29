@@ -10,8 +10,8 @@ header("X-XSS-Protection: 1; mode=block");
 // Database Configuration
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'salon_booking');
+define('DB_PASS', 'c2W0XSixtn7');
+define('DB_NAME', 'if0_41786813_salon_booking');
 
 // Create Database Connection
 try {
