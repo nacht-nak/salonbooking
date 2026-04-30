@@ -1,4 +1,8 @@
 <?php
+// Temporary error reporting to fix the blank white screen
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 date_default_timezone_set('Asia/Manila');
 // Security Headers: Disable caching for sensitive data
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
@@ -7,20 +11,21 @@ header("Pragma: no-cache");
 header("X-Frame-Options: SAMEORIGIN");
 header("X-XSS-Protection: 1; mode=block");
 
-// Database Configuration
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', 'c2W0XSixtn7');
-define('DB_NAME', 'if0_41786813_salon_booking');
+// Database Configuration (Supports Railway.app and Local)
+define('DB_HOST', getenv('MYSQLHOST') ?: 'localhost');
+define('DB_USER', getenv('MYSQLUSER') ?: 'root');
+define('DB_PASS', getenv('MYSQLPASSWORD') ?: '');
+define('DB_NAME', getenv('MYSQLDATABASE') ?: 'salon_booking');
+define('DB_PORT', getenv('MYSQLPORT') ?: 3306);
 
 // Create Database Connection
 try {
-    $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
-    
+    $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME, DB_PORT);
+
     if ($conn->connect_error) {
         throw new Exception("Connection failed: " . $conn->connect_error);
     }
-    
+
     $conn->set_charset("utf8mb4");
 } catch (Exception $e) {
     die("Database Connection Error: " . $e->getMessage());
@@ -50,7 +55,8 @@ if (empty($db_smtp_pass)) {
         if (file_exists($env_file)) {
             $lines = file($env_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
             foreach ($lines as $line) {
-                if (strpos(trim($line), '#') === 0) continue;
+                if (strpos(trim($line), '#') === 0)
+                    continue;
                 if (strpos($line, '=') !== false) {
                     list($key, $val) = array_map('trim', explode('=', $line, 2));
                     if ($key === 'SALON_SMTP_PASS') {
@@ -90,7 +96,7 @@ session_start();
 
 // Error Reporting
 error_reporting(E_ALL);
-ini_set('display_errors', 0); // Set to 0 in production
+ini_set('display_errors', 1); // Temporarily set to 1 for debugging
 ini_set('log_errors', 1);
 ini_set('error_log', __DIR__ . '/../errors.log');
 ?>
